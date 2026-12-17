@@ -1,0 +1,49 @@
+# One Number video kit
+
+One command turns a JSON spec into a finished Short (1080x1920, 30 fps, voice, captions, ticker, brand look, sound).
+
+```bash
+pip install sherpa-onnx soundfile numpy pillow --break-system-packages
+mkdir -p ~/models && cd ~/models && curl -sL -o k.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2 && tar xjf k.tar.bz2
+export KOKORO_DIR=~/models/kokoro-multi-lang-v1_0
+python3 kit/build.py work/spec.json --check   # words the voice would skip
+python3 kit/build.py work/spec.json --sheet   # narration + work/out/sheet.png (look at it!)
+python3 kit/build.py work/spec.json           # work/out/<slug>.mp4  (~30 s to render)
+```
+
+## Spec
+
+```json
+{
+ "slug": "2026-12-18-iphone-hours",
+ "source": "Sources: Apple price lists, ILO wage data (Dec 2026)",
+ "ticker": [["IPHONE 17", "$799"], ["SWISS HOURS", "20"], ["..", ".."]],
+ "lines": [ {"scene": 0, "text": "..."}, {"scene": 1, "text": "..."} ],
+ "scenes": [ {"type": "hero", "params": {...}, "hits": [2.0]} ]
+}
+```
+
+- `lines`: the narration, 25-32 s total. Every scene needs at least one line; a scene lasts from its first line to the next scene's first line. Numbers must be written as words ("nine hundred thirty-eight"); build.py refuses digits and any word the voice can't say.
+- `hits`: optional seconds-into-scene for a camera punch + low boom (use 1-3 per video, on the big reveals).
+- Scene 0 is drawn in its final state from frame 1, so it doubles as the Short's cover: put the hook there.
+- Colours: "ink", "up"/"green", "down"/"red", "yellow", "orange", "muted".
+- `flag`: list of stripe colours, e.g. [[255,205,0],[0,36,125],[207,20,43]] (horizontal stripes).
+
+## Scene types (params)
+
+| type | what it shows | params |
+|---|---|---|
+| hero | one big number counting up | kicker, subtitle, flag, value, from, prefix, suffix, decimals, display, unit, color, note, note_at, stamp, stamp_color, stamp_at |
+| tiles | digits dropping into black tiles | kicker, flag, subtitle, digits (string, e.g. "3,000,000"), unit, note, color |
+| bars | ranking bars (max 8 rows) | title, subtitle, items [{label, value, display, highlight, color}], prefix, suffix, decimals, unit, sort, max_value, good_is_up |
+| line | line chart drawing itself | title, subtitle, points [[label, value], ...], value_prefix, value_suffix, decimals, unit, stamp, stamp_color, stamp_x, color, ymin, label_every |
+| split | two cards, A vs B | title, subtitle, left/right {label, value, prefix, suffix, decimals, display, sub, color, flag}, verdict, verdict_at |
+| stack | two piles of coins or bills | title, subtitle, item ("coin"/"bill"), left/right {label, count (<=40 drawn), value_label, color}, note |
+| timeline | vertical timeline | title, subtitle, events [{when, text, value, color}] (max 6) |
+| reasons | up to 4 numbered cause cards | title, items [str] |
+| outro | takeaway word + follow button | word, line, color, button, button_at |
+
+New scene types: add a `sc_<name>(L, d, t, dur, p)` function to onenumber.py and register it in SCENES. Keep content between y 280-1320 and x 60-1000 (captions, source line and YouTube buttons are below). Use F(), text(), card(), heronum(), fit() and the colour constants so the brand stays identical.
+
+## Brand rules (do not change)
+Cream #F4EEDC paper, ink #111111, yellow #FFD000, green #129654, red #E23442, Archivo Black only. Ticker with ONE NUMBER block on top, black caption label with the spoken word in yellow, hard black offset shadows, yellow highlighter under hero numbers. Sound: voice + up to 3 low booms + very quiet pad. Never chimes, dings or whooshes.

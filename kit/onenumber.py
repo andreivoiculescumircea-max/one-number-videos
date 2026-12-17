@@ -1,0 +1,376 @@
+"""One Number video kit - 'Paper Editorial' brand renderer.
+
+A video is a spec (see SPEC.md). Each scene has a `type` from SCENES and
+`params`. Scene timing comes from the narration: a scene starts when its
+first narration line starts and ends when the next scene starts.
+
+Adding a new scene type: write `def sc_name(L, d, t, dur, p)` that draws on
+the RGBA layer L (ImageDraw d) at time t seconds into the scene, then add it
+to SCENES. Use the colour constants, F(), text(), card(), fit() helpers so
+the look stays on brand. Keep content between y=280 and y=1320 (captions
+and YouTube buttons live below), and x between 60 and 1000.
+"""
+import math, random, os
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageChops
+
+W, H, FPS = 1080, 1920, 30
+CREAM = (244, 238, 220); INK = (17, 17, 17); YEL = (255, 208, 0)
+UP = (18, 150, 84); DN = (226, 52, 66); ORG = (240, 120, 40)
+MUT = (105, 98, 82); LINE = (205, 196, 172); WHITE = (255, 255, 255); PAN = (255, 255, 255)
+COLORS = dict(ink=INK, up=UP, green=UP, down=DN, red=DN, yellow=YEL, orange=ORG, muted=MUT)
+FONT_PATHS = ['/usr/share/fonts/truetype/google-fonts/ofl/archivoblack/ArchivoBlack-Regular.ttf',
+              '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']
+FONT = next((p for p in FONT_PATHS if os.path.exists(p)), None)
+_f = {}
+def F(sz):
+    sz = max(8, int(sz))
+    if sz not in _f: _f[sz] = ImageFont.truetype(FONT, sz)
+    return _f[sz]
+def col(c, default=INK):
+    if c is None: return default
+    if isinstance(c, str): return COLORS.get(c, default)
+    return tuple(c)
+
+cl = lambda x, a=0, b=1: max(a, min(b, x))
+def eo(x): x = cl(x); return 1 - (1 - x) ** 3
+def eio(x): x = cl(x); return 3 * x * x - 2 * x ** 3
+def eb(x, s=1.7): x = cl(x); return 1 + (s + 1) * (x - 1) ** 3 + s * (x - 1) ** 2
+lerp = lambda a, b, t: a + (b - a) * t
+def mix(c1, c2, t): return tuple(int(lerp(a, b, cl(t))) for a, b in zip(c1, c2))
+
+_meas = ImageDraw.Draw(Image.new('RGB', (4, 4)))
+def tw(s, sz): return _meas.textlength(s, font=F(sz))
+def fit(s, sz, maxw):
+    while sz > 12 and tw(s, sz) > maxw: sz -= 2
+    return sz
+def text(d, xy, s, sz, fill=INK, anc='mm', maxw=None):
+    if maxw: sz = fit(s, sz, maxw)
+    d.text(xy, s, font=F(sz), fill=fill, anchor=anc); return sz
+def card(d, box, fill=PAN, r=36, sh=INK, off=12, outline=INK, w=7):
+    x0, y0, x1, y1 = box
+    if x1 - x0 < 4 or y1 - y0 < 4: return
+    r = int(min(r, (x1 - x0) / 2, (y1 - y0) / 2))
+    if off: d.rounded_rectangle([x0 + off, y0 + off, x1 + off, y1 + off], r, fill=sh)
+    d.rounded_rectangle(box, r, fill=fill, outline=outline, width=w)
+def hl(d, cx, y, w, h=34):
+    d.rectangle([cx - w / 2 - 10, y, cx + w / 2 + 10, y + h], fill=YEL)
+def heronum(d, cx, cy, s, sz, fill=INK, maxw=940, under=True):
+    sz = fit(s, sz, maxw); w = tw(s, sz)
+    if under: hl(d, cx, cy + sz * .2, w, max(18, sz * .17))
+    d.text((cx, cy), s, font=F(sz), fill=fill, anchor='mm'); return sz
+def flag(d, x, y, stripes, w=120, h=80, vertical=False):
+    n = len(stripes)
+    for i, c in enumerate(stripes):
+        if vertical: d.rectangle([x + i * w / n, y, x + (i + 1) * w / n, y + h], fill=tuple(c))
+        else: d.rectangle([x, y + i * h / n, x + w, y + (i + 1) * h / n], fill=tuple(c))
+    d.rectangle([x, y, x + w, y + h], outline=INK, width=4)
+def fmt(v, dec=0, comma=True):
+    s = f'{v:,.{dec}f}' if comma else f'{v:.{dec}f}'
+    return s
+def countval(p, t, start=.3, dur=1.6, key='value'):
+    v = float(p[key]); v0 = float(p.get('from', 0)); k = 1 if p.get('_first') else eo((t - start) / dur)
+    return lerp(v0, v, k), k >= 1
+def numstr(p, v, key_dec='decimals'):
+    return p.get('prefix', '') + fmt(v, p.get(key_dec, 0)) + p.get('suffix', '')
+def kicker(d, p, y=330):
+    s = p.get('kicker') or p.get('title')
+    if not s: return
+    fl = p.get('flag')
+    if fl:
+        sz = fit(s, 66, 760); w = tw(s, sz) + 150; x0 = 540 - w / 2
+        flag(d, x0, y - 40, fl, 120, 80); text(d, (x0 + 150, y), s, sz, INK, 'lm')
+    else:
+        text(d, (540, y), s, 66, INK, maxw=940)
+    if p.get('subtitle'): text(d, (540, y + 72), p['subtitle'], 36, MUT, maxw=940)
+
+# ---------------- scenes ----------------
+def sc_hero(L, d, t, dur, p):
+    """Big number with count-up. params: kicker, subtitle, flag, value, from, prefix, suffix,
+    decimals, display (exact string shown when done), unit, color, note, note_at, stamp, stamp_color"""
+    kicker(d, p)
+    v, done = countval(p, t)
+    s = p['display'] if (done and p.get('display')) else numstr(p, v)
+    heronum(d, 540, 640, s, 250 * (eb(t / .4) if (t < .4 and not p.get('_first')) else 1) + 1, col(p.get('color')))
+    if p.get('unit'): text(d, (540, 830), p['unit'], 54, MUT, maxw=940)
+    na = p.get('note_at', min(1.8, max(.5, dur * .45)))
+    if p.get('note') and t > na:
+        a = eb((t - na) / .4); text(d, (540, 960), p['note'], 46 * a + 1, INK, maxw=940)
+    sa = p.get('stamp_at', min(2.0, max(.6, dur * .55)))
+    if p.get('stamp') and t > sa:
+        s2 = eb((t - sa) / .45); sz = fit(p['stamp'], 110, 600); w = tw(p['stamp'], sz) + 80
+        cx, cy = 540, 1150
+        card(d, [cx - w / 2 * s2, cy - 85 * s2, cx + w / 2 * s2, cy + 85 * s2], fill=col(p.get('stamp_color'), DN), r=50)
+        if s2 > .2: text(d, (cx, cy), p['stamp'], sz * s2, WHITE)
+
+def sc_tiles(L, d, t, dur, p):
+    """Digits drop into tiles. params: kicker, flag, subtitle, digits ("3,000,000"), unit, note, color"""
+    kicker(d, p)
+    chars = [c for c in p['digits']]
+    n = len(chars); tile = min(130, int(900 / max(1, n))); gap = int(tile * .1); tot = n * tile + (n - 1) * gap
+    x = 540 - tot / 2; cy = 640
+    for i, ch in enumerate(chars):
+        k = 1 if p.get('_first') else eb((t - .2 - i * .12) / .45)
+        if k > 0:
+            yy = cy - (1 - k) * 160
+            if ch in ',.':
+                text(d, (x + tile / 2, yy + tile * .35), ch, tile * .9, INK)
+            else:
+                card(d, [x, yy - tile * .62, x + tile, yy + tile * .62], fill=INK, r=tile * .18, sh=YEL, off=8, outline=INK, w=3)
+                text(d, (x + tile / 2, yy + 4), ch, tile * .85, YEL if i else col(p.get('color'), DN))
+        x += tile + gap
+    if p.get('unit') and (t > .6 or p.get('_first')): text(d, (540, 820), p['unit'], 54, MUT, maxw=940)
+    if p.get('note') and t > p.get('note_at', 1.6): text(d, (540, 960), p['note'], 46, INK, maxw=940)
+
+def sc_bars(L, d, t, dur, p):
+    """Ranking bars. params: title, subtitle, items [{label, value, display?, highlight?, flag?}],
+    unit, sort (default True), max_value"""
+    kicker(d, p, 320)
+    items = list(p['items'])
+    if p.get('sort', True): items.sort(key=lambda r: -float(r['value']))
+    n = len(items); top, bot = 440, 1290; rh = min(120, (bot - top) / max(1, n)); bh = rh * .62
+    mx = float(p.get('max_value') or max(float(r['value']) for r in items) or 1)
+    lw = 250; x0 = 60 + lw + 20; full = 1000 - x0 - 170
+    for i, r in enumerate(items):
+        y = top + i * rh + rh / 2; k = eo((t - .3 - i * .18) / .9)
+        if k <= 0: continue
+        hi = r.get('highlight'); c = DN if hi else (UP if p.get('good_is_up') else INK)
+        c = col(r.get('color'), c)
+        lab = r['label']; text(d, (x0 - 20, y), lab, 40, INK, 'rm', maxw=lw - 10)
+        w = max(14, full * float(r['value']) / mx * k)
+        d.rounded_rectangle([x0 + 8, y - bh / 2 + 8, x0 + w + 8, y + bh / 2 + 8], 12, fill=INK if not hi else YEL)
+        d.rounded_rectangle([x0, y - bh / 2, x0 + w, y + bh / 2], 12, fill=c, outline=INK, width=4)
+        if k > .5:
+            v = float(r['value']) * k
+            s = r.get('display') if (k >= 1 and r.get('display')) else (p.get('prefix', '') + fmt(v, p.get('decimals', 0)) + p.get('suffix', ''))
+            text(d, (x0 + w + 22, y), s, 40, INK, 'lm', maxw=170)
+    if p.get('unit'): text(d, (540, 1320), p['unit'], 34, MUT, maxw=940)
+
+def _nice(v):
+    e = 10 ** math.floor(math.log10(max(v, 1e-9)))
+    for m in (1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10):
+        if m * e >= v: return m * e
+    return 10 * e
+def sc_line(L, d, t, dur, p):
+    """Line chart drawing itself. params: title, subtitle, points [[label, value]...] (labels shown
+    for first/last, plus any with show:true via label_every), unit, stamp, stamp_color, color, ymin"""
+    kicker(d, p, 300)
+    pts = p['points']; vals = [float(v) for _, v in pts]
+    ymin = float(p.get('ymin', 0)); ymax = _nice(max(vals) * 1.08)
+    X0, X1, Y0, Y1 = 200, 960, 1180, 470
+    card(d, [60, 400, 1020, 1270], r=36)
+    for k in range(5):
+        v = ymin + (ymax - ymin) * k / 4; y = lerp(Y0, Y1, k / 4)
+        d.line([X0, y, X1, y], fill=LINE, width=3); text(d, (X0 - 16, y), fmt(v, 0 if ymax >= 20 else 1), 28, MUT, 'rm', maxw=120)
+    n = len(pts); P = [(lerp(X0, X1, i / (n - 1)), lerp(Y0, Y1, (v - ymin) / (ymax - ymin))) for i, v in enumerate(vals)]
+    # dense polyline for smooth reveal
+    dense = []
+    for i in range(n - 1):
+        for s in range(12): dense.append((lerp(P[i][0], P[i + 1][0], s / 12), lerp(P[i][1], P[i + 1][1], s / 12)))
+    dense.append(P[-1])
+    k = eio((t - .4) / min(2.4, max(.8, dur * .55))); m = max(2, int(k * (len(dense) - 1)) + 1); seg = dense[:m]
+    c = col(p.get('color'), DN)
+    A = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(A).polygon(seg + [(seg[-1][0], Y0), (X0, Y0)], fill=c + (55,))
+    L.alpha_composite(A)
+    d.line(seg, fill=INK, width=22, joint='curve'); d.line(seg, fill=c, width=11, joint='curve')
+    hx, hy = seg[-1]; d.ellipse([hx - 20, hy - 20, hx + 20, hy + 20], fill=YEL, outline=INK, width=6)
+    vi = min(n - 1, int(round(k * (n - 1))))
+    lab = p.get('value_prefix', '') + fmt(lerp(vals[0], vals[-1], k) if p.get('interp') else vals[vi], p.get('decimals', 0)) + p.get('value_suffix', '')
+    text(d, (cl(hx, 220, 860), max(hy - 70, 450)), lab, 70, INK)
+    every = p.get('label_every', n - 1) or 1
+    for i in range(0, n, every):
+        text(d, (P[i][0], 1220), str(pts[i][0]), 30, MUT)
+    if (n - 1) % every: text(d, (P[-1][0], 1220), str(pts[-1][0]), 30, MUT)
+    if p.get('unit'): text(d, (540, 1320), p['unit'], 34, MUT, maxw=940)
+    sa = p.get('stamp_at', min(3.0, max(.6, dur * .6)))
+    if p.get('stamp') and t > sa:
+        s2 = eb((t - sa) / .45); sz = fit(p['stamp'], 110, 520); w = tw(p['stamp'], sz) + 80; cx, cy = p.get('stamp_x', 400), 560
+        card(d, [cx - w / 2 * s2, cy - 80 * s2, cx + w / 2 * s2, cy + 80 * s2], fill=col(p.get('stamp_color'), DN), r=50)
+        if s2 > .2: text(d, (cx, cy), p['stamp'], sz * s2, WHITE)
+
+def sc_split(L, d, t, dur, p):
+    """Two-sided comparison. params: title, subtitle, left/right {label, value, prefix, suffix, decimals,
+    display, sub, color, flag}, verdict, verdict_at"""
+    kicker(d, p, 320)
+    for i, side in enumerate(('left', 'right')):
+        q = p[side]; k = eb((t - .2 - i * .35) / .5)
+        if k <= 0: continue
+        cx = 280 + i * 520; x0, x1 = cx - 210, cx + 210; y0 = 430 + (1 - k) * 120
+        card(d, [x0, y0, x1, y0 + 640], fill=PAN if i == 0 else (252, 244, 214), r=40)
+        yy = y0 + 70
+        if q.get('flag'): flag(d, cx - 60, yy - 40, q['flag'], 120, 80); yy += 90
+        text(d, (cx, yy), q['label'], 46, INK, maxw=400)
+        v, done = countval(q, t - i * .35, .5, 1.4)
+        s = q['display'] if (done and q.get('display')) else numstr(q, v)
+        heronum(d, cx, y0 + 330, s, 130, col(q.get('color')), maxw=360)
+        if q.get('sub'): text(d, (cx, y0 + 470), q['sub'], 34, MUT, maxw=400)
+    if t > .9:
+        k = eb((t - .9) / .4); r = 50 * k
+        d.ellipse([540 - r, 750 - r, 540 + r, 750 + r], fill=YEL, outline=INK, width=6)
+        if k > .3: text(d, (540, 752), 'VS', 40 * k, INK)
+    if p.get('verdict') and t > p.get('verdict_at', 2.2):
+        text(d, (540, 1180), p['verdict'], 54 * eb((t - p.get('verdict_at', 2.2)) / .4) + 1, INK, maxw=940)
+
+def _coin(d, x, y, r, fill=YEL, label=None):
+    d.ellipse([x - r + 5, y - r * .45 + 5, x + r + 5, y + r * .45 + 5], fill=INK)
+    d.ellipse([x - r, y - r * .45, x + r, y + r * .45], fill=fill, outline=INK, width=4)
+def _bill(d, x, y, w, h, fill=(46, 200, 140)):
+    d.rounded_rectangle([x - w / 2 + 6, y - h / 2 + 6, x + w / 2 + 6, y + h / 2 + 6], 8, fill=INK)
+    d.rounded_rectangle([x - w / 2, y - h / 2, x + w / 2, y + h / 2], 8, fill=fill, outline=INK, width=4)
+def sc_stack(L, d, t, dur, p):
+    """Two stacks of coins/bills. params: title, subtitle, item ('coin'|'bill'), left/right
+    {label, count (objects drawn, <=40), value_label, color}, note"""
+    kicker(d, p, 320)
+    item = p.get('item', 'coin')
+    for i, side in enumerate(('left', 'right')):
+        q = p[side]; n = int(min(40, q['count'])); cx = 285 + i * 510; base = 1180
+        step = 22 if item == 'coin' else 26
+        for j in range(n):
+            k = eo((t - .3 - i * .25 - j * (1.6 / max(n, 1))) / .35)
+            if k <= 0: break
+            y = lerp(430, base - j * step, k)
+            if item == 'coin': _coin(d, cx, y, 120, col(q.get('color'), YEL))
+            else: _bill(d, cx, y, 300, 30, col(q.get('color'), (46, 200, 140)))
+        text(d, (cx, 1250), q['label'], 44, INK, maxw=460)
+        if q.get('value_label') and t > 1.0:
+            top = base - (n - 1) * step - 90
+            card(d, [cx - 170, top - 50, cx + 170, top + 50], fill=INK, sh=YEL, off=8, r=24)
+            text(d, (cx, top), q['value_label'], 50, WHITE, maxw=310)
+    if p.get('note') and t > 2.2: text(d, (540, 450), p['note'], 46, INK, maxw=940)
+
+def sc_timeline(L, d, t, dur, p):
+    """Vertical timeline. params: title, subtitle, events [{when, text, value?, color?}]"""
+    kicker(d, p, 320)
+    ev = p['events']; n = len(ev); top, bot = 450, 1270; gap = (bot - top) / max(1, n - 1) if n > 1 else 0
+    x = 230; span = max(.8, (dur - 1.0)) / max(1, n)
+    d.line([x, top, x, top + (bot - top) * eio(t / (span * n + .2))], fill=INK, width=8)
+    for i, e in enumerate(ev):
+        k = eb((t - .2 - i * span) / .45)
+        if k <= 0: continue
+        y = top + i * gap; c = col(e.get('color'), YEL); r = 26 * k
+        d.ellipse([x - r, y - r, x + r, y + r], fill=c, outline=INK, width=5)
+        text(d, (x - 50, y), str(e['when']), 42, INK, 'rm', maxw=160)
+        ox = (1 - k) * 200
+        text(d, (x + 60 + ox, y - (18 if e.get('value') else 0)), e['text'], 40, INK, 'lm', maxw=700)
+        if e.get('value'): text(d, (x + 60 + ox, y + 34), e['value'], 36, col(e.get('color'), DN), 'lm', maxw=700)
+
+def sc_reasons(L, d, t, dur, p):
+    """Up to 4 reason cards sliding in. params: title, items [str], colors"""
+    kicker(d, p, 320)
+    items = p['items'][:4]; cols = [DN, ORG, YEL, UP]; n = len(items)
+    hgt = 180; gap = 40; tot = n * hgt + (n - 1) * gap; y0 = 430 + (850 - tot) / 2
+    span = min(.9, max(.4, (dur - 1.2) / max(1, n)))
+    for i, s in enumerate(items):
+        k = eb((t - .2 - i * span) / .5)
+        if k <= 0: continue
+        x = 540 + (1 - k) * 900; y = y0 + i * (hgt + gap) + hgt / 2; c = cols[i % 4]
+        card(d, [x - 460, y - hgt / 2, x + 460, y + hgt / 2], r=36)
+        d.ellipse([x - 420, y - 55, x - 310, y + 55], fill=c, outline=INK, width=5)
+        text(d, (x - 365, y + 3), str(i + 1), 60, INK if c == YEL else WHITE)
+        text(d, (x - 270, y), s, 62, INK, 'lm', maxw=700)
+
+def sc_outro(L, d, t, dur, p):
+    """Takeaway. params: word, line, button ('FOLLOW +')"""
+    word = p.get('word', '')
+    if word:
+        for k in range(3):
+            r = ((t * .5 + k / 3) % 1) * 700
+            d.ellipse([540 - r, 560 - r * .5, 540 + r, 560 + r * .5], outline=mix(UP, CREAM, r / 700), width=6)
+        heronum(d, 540, 560, word, 240 * eb(t / .6) + 1, col(p.get('color'), UP))
+    if p.get('line') and t > .5: text(d, (540, 790), p['line'], 54, INK, maxw=940)
+    if t > p.get('button_at', 1.4):
+        s = eb((t - p.get('button_at', 1.4)) / .5); b = p.get('button', 'FOLLOW  +')
+        card(d, [540 - 320 * s, 1060 - 75 * s, 540 + 320 * s, 1060 + 75 * s], fill=YEL, r=75)
+        if s > .2: text(d, (540, 1062), b, 76 * s, INK)
+
+SCENES = dict(hero=sc_hero, tiles=sc_tiles, bars=sc_bars, line=sc_line, split=sc_split,
+              stack=sc_stack, timeline=sc_timeline, reasons=sc_reasons, outro=sc_outro)
+
+# ---------------- chrome ----------------
+class Chrome:
+    def __init__(self, spec, meta, total):
+        self.spec, self.meta, self.total = spec, meta, total
+        bg = np.full((H, W, 3), CREAM, np.float32) + np.random.RandomState(7).randn(H, W, 1) * 3.5
+        self.bg = Image.fromarray(bg.clip(0, 255).astype(np.uint8)); d = ImageDraw.Draw(self.bg)
+        random.seed(4)
+        for _ in range(34):
+            x, y, r = random.random() * W, random.random() * H, random.uniform(5, 12)
+            d.line([x - r * 2, y, x + r * 2, y], fill=(206, 196, 170), width=4); d.line([x, y - r * 2, x, y + r * 2], fill=(206, 196, 170), width=4)
+        self.tick = self._ticker_strip()
+    def _ticker_strip(self):
+        items = self.spec.get('ticker') or [['ONE NUMBER', '']]
+        f = F(34); parts = []
+        for a, b in items:
+            parts.append((a, b, _meas.textlength(a + '  ' + b, font=f) + 74))
+        tot = int(sum(p[2] for p in parts)); im = Image.new('RGB', (tot * 3, 64), INK); d = ImageDraw.Draw(im); x = 0
+        for _ in range(3):
+            for a, b, w in parts:
+                d.text((x, 32), a, font=f, fill=(150, 150, 150), anchor='lm'); aw = _meas.textlength(a + '  ', font=f)
+                d.text((x + aw, 32), b, font=f, fill=WHITE, anchor='lm')
+                bx = x + aw + _meas.textlength(b, font=f) + 20
+                d.polygon([(bx, 40), (bx + 12, 22), (bx + 24, 40)], fill=DN); x += w
+        self.tick_w = tot; return im
+    def ticker(self, im, t):
+        y0 = 150; off = int((t * 130) % self.tick_w)
+        im.paste(self.tick.crop((off, 0, off + W, 64)), (0, y0))
+        d = ImageDraw.Draw(im); d.line([0, y0, W, y0], fill=YEL, width=3); d.line([0, y0 + 64, W, y0 + 64], fill=YEL, width=3)
+        d.rectangle([0, y0 + 3, 290, y0 + 61], fill=YEL); d.text((145, y0 + 32), 'ONE NUMBER', font=F(34), fill=INK, anchor='mm')
+    def caption(self, im, t):
+        cur = [l for l in self.meta if l['start'] - .05 <= t]
+        if not cur: return
+        l = cur[-1]
+        if t > l['end'] + .5: return
+        ws = l['text'].split(); wt = [len(w) + 2 for w in ws]; tot = sum(wt); a, b = l['start'], l['end']; ends = []; acc = 0
+        for w in wt: acc += w; ends.append(a + (b - a) * acc / tot)
+        ci = next((i for i, e in enumerate(ends) if t < e), len(ws) - 1); c0 = ci // 3 * 3; ch = ws[c0:c0 + 3]
+        d = ImageDraw.Draw(im); sz = 88; G = 30
+        while sum(tw(w, sz) for w in ch) + G * (len(ch) - 1) > 800: sz -= 4
+        st = ends[ci - 1] if ci > 0 else a
+        pops = [(1 + .14 * max(0, 1 - (t - st) / .15)) if c0 + j == ci else 1 for j in range(len(ch))]
+        wl = [tw(w, sz * pp) for w, pp in zip(ch, pops)]; tot = sum(wl) + G * (len(ch) - 1); x = 540 - tot / 2; cy = 1450
+        d.rounded_rectangle([x - 40 + 12, cy - 82 + 12, x + tot + 40 + 12, cy + 82 + 12], 30, fill=YEL)
+        d.rounded_rectangle([x - 40, cy - 82, x + tot + 40, cy + 82], 30, fill=INK)
+        for j, w in enumerate(ch):
+            d.text((x + wl[j] / 2, cy), w, font=F(sz * pops[j]), fill=YEL if c0 + j == ci else WHITE, anchor='mm'); x += wl[j] + G
+    def frame_chrome(self, im, t):
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle([60, 60, 1020, 72], 6, fill=LINE); d.rounded_rectangle([60, 60, 60 + 960 * cl(t / self.total), 72], 6, fill=INK)
+        self.ticker(im, t); self.caption(im, t)
+        if self.spec.get('source'): text(d, (540, 1585), self.spec['source'], 28, MUT, maxw=960)
+
+def zoomcam(im, z):
+    if z <= 1.001: return im
+    return im.transform((W, H), Image.AFFINE, (1 / z, 0, 540 * (1 - 1 / z), 0, 1 / z, 800 * (1 - 1 / z)), resample=Image.BILINEAR)
+
+class Video:
+    def __init__(self, spec, meta, total):
+        self.spec, self.meta, self.total = spec, meta, total
+        self.chrome = Chrome(spec, meta, total)
+        starts = {}
+        for l in meta: starts.setdefault(l['scene'], l['start'])
+        sc = spec['scenes']; self.spans = []
+        for i, s in enumerate(sc):
+            a = 0.0 if i == 0 else starts.get(i, None)
+            if a is None: raise ValueError(f'scene {i} has no narration line')
+            b = starts.get(i + 1, total) if i + 1 < len(sc) else total
+            self.spans.append((a, b, SCENES[s['type']], dict(s.get('params', {}), _first=(i == 0)), [a + h for h in s.get('hits', [])]))
+        self.hits = [(a, .025, 0) for a, *_ in self.spans[1:]]
+        for a, b, f, p, hs in self.spans: self.hits += [(h, .05, 18) for h in hs]
+    def frame(self, t):
+        im = self.chrome.bg.copy(); FD = .25
+        for i, (a, b, f, p, _) in enumerate(self.spans):
+            last = i == len(self.spans) - 1
+            if t < a or (not last and t > b): continue
+            ai = 1 if i == 0 else eio((t - a) / FD); ao = 1 if last else eio((b - t) / FD)
+            L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); f(L, ImageDraw.Draw(L), max(0, t - a), b - a, p); al = min(ai, ao)
+            if al < 1: L.putalpha(L.getchannel('A').point(lambda v: int(v * al)))
+            im.paste(L, (0, 70 + int((1 - ai) * 60 - (1 - ao) * 60)), L)
+        pz = sum(P * math.exp(-(t - t0) * 7) for t0, P, _ in self.hits if t >= t0)
+        im = zoomcam(im, 1.012 + .012 * math.sin(t * .7) + pz)
+        ca = sum(16 * math.exp(-(t - t0) * 9) for t0, P, A in self.hits if t >= t0 and A > 0)
+        if ca > 1:
+            r, g, b = im.split(); im = Image.merge('RGB', (ImageChops.offset(r, int(ca), 0), g, ImageChops.offset(b, -int(ca), 0)))
+        sh = sum(A * math.exp(-(t - t0) * 6) * math.sin(t * 70) for t0, P, A in self.hits if t >= t0 and A > 0)
+        if abs(sh) > 1: im = ImageChops.offset(im, int(sh), int(sh * .6))
+        self.chrome.frame_chrome(im, t)
+        return im

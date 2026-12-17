@@ -1,0 +1,22 @@
+{"slug":"kit-test","source":"TEST DATA ONLY - not for publishing",
+ "ticker":[["TEST","123"],["SAMPLE","4,567"],["DEMO","89"]],
+ "lines":[
+  {"scene":0,"text":"This number should not exist. One dollar buys this much."},
+  {"scene":1,"text":"Three million, in tiles that drop."},
+  {"scene":2,"text":"Here is a ranking of five places, sorted by size."},
+  {"scene":3,"text":"And here is the line, climbing all year."},
+  {"scene":4,"text":"Left side against right side. Not even close."},
+  {"scene":5,"text":"Stacks of coins make the gap easy to see."},
+  {"scene":6,"text":"A timeline shows how it happened, step by step."},
+  {"scene":7,"text":"Three causes. Inflation. Debt. Lost trust."},
+  {"scene":8,"text":"Money is only as strong as the trust behind it. Follow for more money facts."}],
+ "scenes":[
+  {"type":"hero","params":{"kicker":"PLACE A","flag":[[255,205,0],[0,36,125],[207,20,43]],"value":938,"unit":"units per $1","note":"A year ago: 262","stamp":"-72%"},"hits":[2.0]},
+  {"type":"tiles","params":{"kicker":"PLACE B","digits":"3,000,000","unit":"units per $1"}},
+  {"type":"bars","params":{"title":"HOURS OF WORK","subtitle":"sample ranking","items":[{"label":"Alpha","value":40},{"label":"Bravo","value":95,"highlight":true},{"label":"Charlie","value":22},{"label":"Delta","value":61},{"label":"Echo","value":8}],"suffix":" h"}},
+  {"type":"line","params":{"title":"UNITS PER $1","subtitle":"sample data","points":[["Jan",262],["Mar",320],["May",480],["Jul",600],["Sep",780],["Dec",938]],"stamp":"x3.6"},"hits":[3.0]},
+  {"type":"split","params":{"title":"SAME JOB, SAME HOURS","left":{"label":"Here","value":4200,"prefix":"$","color":"up","sub":"per month"},"right":{"label":"There","value":310,"prefix":"$","color":"down","sub":"per month"},"verdict":"13x difference"}},
+  {"type":"stack","params":{"title":"WHAT $100 BUYS","left":{"label":"1990","count":30,"value_label":"$100"},"right":{"label":"Today","count":12,"value_label":"$39"}}},
+  {"type":"timeline","params":{"title":"HOW IT HAPPENED","events":[{"when":"2014","text":"Oil price crash","value":"-50%"},{"when":"2018","text":"Five zeros removed"},{"when":"2021","text":"Six more zeros"},{"when":"2026","text":"Dollar at 938","value":"x3.6 in a year"}]}},
+  {"type":"reasons","params":{"title":"WHY","items":["Inflation","Debt","Lost trust"]}},
+  {"type":"outro","params":{"word":"TRUST","line":"= the real value of money"}}]}
