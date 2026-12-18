@@ -193,23 +193,24 @@ def sc_split(L, d, t, dur, p):
     display, sub, color, flag}, verdict, verdict_at"""
     kicker(d, p, 320)
     for i, side in enumerate(('left', 'right')):
-        q = p[side]; k = eb((t - .2 - i * .35) / .5)
+        q = p[side]; k = 1 if p.get('_first') else eb((t - .2 - i * .35) / .5)
         if k <= 0: continue
         cx = 280 + i * 520; x0, x1 = cx - 210, cx + 210; y0 = 430 + (1 - k) * 120
         card(d, [x0, y0, x1, y0 + 640], fill=PAN if i == 0 else (252, 244, 214), r=40)
         yy = y0 + 70
         if q.get('flag'): flag(d, cx - 60, yy - 40, q['flag'], 120, 80); yy += 90
         text(d, (cx, yy), q['label'], 46, INK, maxw=400)
-        v, done = countval(q, t - i * .35, .5, 1.4)
+        v, done = countval(dict(q, _first=p.get('_first')), t - i * .35, .5, 1.4)
         s = q['display'] if (done and q.get('display')) else numstr(q, v)
         heronum(d, cx, y0 + 330, s, 130, col(q.get('color')), maxw=360)
         if q.get('sub'): text(d, (cx, y0 + 470), q['sub'], 34, MUT, maxw=400)
-    if t > .9:
-        k = eb((t - .9) / .4); r = 50 * k
+    if t > .9 or p.get('_first'):
+        k = 1 if p.get('_first') else eb((t - .9) / .4); r = 50 * k
         d.ellipse([540 - r, 750 - r, 540 + r, 750 + r], fill=YEL, outline=INK, width=6)
         if k > .3: text(d, (540, 752), 'VS', 40 * k, INK)
-    if p.get('verdict') and t > p.get('verdict_at', 2.2):
-        text(d, (540, 1180), p['verdict'], 54 * eb((t - p.get('verdict_at', 2.2)) / .4) + 1, INK, maxw=940)
+    if p.get('verdict') and (t > p.get('verdict_at', 2.2) or p.get('_first')):
+        vk = 1 if p.get('_first') else eb((t - p.get('verdict_at', 2.2)) / .4)
+        text(d, (540, 1180), p['verdict'], 54 * vk + 1, INK, maxw=940)
 
 def _coin(d, x, y, r, fill=YEL, label=None):
     d.ellipse([x - r + 5, y - r * .45 + 5, x + r + 5, y + r * .45 + 5], fill=INK)

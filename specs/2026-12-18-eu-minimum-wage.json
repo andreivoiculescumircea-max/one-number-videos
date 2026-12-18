@@ -1,0 +1,185 @@
+{
+ "slug": "2026-12-18-eu-minimum-wage",
+ "source": "Sources: Eurostat (Jul 2026), Euronews (Aug 2026), Capital.ro (Jul 2026)",
+ "ticker": [
+  [
+   "LUXEMBOURG",
+   "€2,771"
+  ],
+  [
+   "ROMANIA",
+   "€825"
+  ],
+  [
+   "BULGARIA",
+   "€620"
+  ],
+  [
+   "GAP",
+   "4.5x"
+  ]
+ ],
+ "lines": [
+  {
+   "scene": 0,
+   "text": "Same Europe, same minimum job. Luxembourg pays four and a half times as much as Bulgaria."
+  },
+  {
+   "scene": 1,
+   "text": "In Luxembourg, the minimum wage is two thousand seven hundred seventy-one euro a month. Ireland and Germany, over two thousand three hundred."
+  },
+  {
+   "scene": 1,
+   "text": "At the bottom: Romania, eight hundred twenty-five. Bulgaria, just six hundred twenty."
+  },
+  {
+   "scene": 2,
+   "text": "But prices differ too. Measured in buying power, the widest gap in the E U shrinks to two point three times."
+  },
+  {
+   "scene": 3,
+   "text": "Your wage is only half the story. Follow for more money facts."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "split",
+   "params": {
+    "title": "MINIMUM WAGE / MONTH",
+    "subtitle": "Eurostat, July 2026",
+    "left": {
+     "label": "Luxembourg",
+     "value": 2771,
+     "prefix": "€",
+     "color": "up",
+     "sub": "per month",
+     "flag": [
+      [
+       237,
+       41,
+       57
+      ],
+      [
+       255,
+       255,
+       255
+      ],
+      [
+       0,
+       161,
+       222
+      ]
+     ]
+    },
+    "right": {
+     "label": "Bulgaria",
+     "value": 620,
+     "prefix": "€",
+     "color": "down",
+     "sub": "per month",
+     "flag": [
+      [
+       255,
+       255,
+       255
+      ],
+      [
+       0,
+       150,
+       110
+      ],
+      [
+       214,
+       38,
+       18
+      ]
+     ]
+    },
+    "verdict": "4.5x MORE",
+    "verdict_at": 0.0
+   },
+   "hits": [
+    3.4
+   ]
+  },
+  {
+   "type": "bars",
+   "params": {
+    "title": "MINIMUM WAGE / MONTH",
+    "subtitle": "gross, July 2026",
+    "items": [
+     {
+      "label": "Luxembourg",
+      "value": 2771
+     },
+     {
+      "label": "Ireland",
+      "value": 2391
+     },
+     {
+      "label": "Germany",
+      "value": 2343
+     },
+     {
+      "label": "France",
+      "value": 1867
+     },
+     {
+      "label": "Slovenia",
+      "value": 1482
+     },
+     {
+      "label": "Romania",
+      "value": 825,
+      "highlight": true,
+      "color": "yellow"
+     },
+     {
+      "label": "Latvia",
+      "value": 780
+     },
+     {
+      "label": "Bulgaria",
+      "value": 620
+     }
+    ],
+    "prefix": "€",
+    "sort": true
+   },
+   "hits": [
+    7.9
+   ]
+  },
+  {
+   "type": "stack",
+   "params": {
+    "title": "EU'S WIDEST GAP",
+    "subtitle": "highest vs lowest minimum wage",
+    "item": "bill",
+    "left": {
+     "label": "In euros",
+     "count": 18,
+     "value_label": "4.5x",
+     "color": "down"
+    },
+    "right": {
+     "label": "Buying power",
+     "count": 9,
+     "value_label": "2.3x",
+     "color": "up"
+    },
+    "note": "adjusted for local prices"
+   },
+   "hits": [
+    4.6
+   ]
+  },
+  {
+   "type": "outro",
+   "params": {
+    "word": "PRICES",
+    "line": "= the other half of your wage"
+   }
+  }
+ ]
+}
