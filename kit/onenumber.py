@@ -107,7 +107,7 @@ def sc_tiles(L, d, t, dur, p):
     """Digits drop into tiles. params: kicker, flag, subtitle, digits ("3,000,000"), unit, note, color"""
     kicker(d, p)
     chars = [c for c in p['digits']]
-    n = len(chars); tile = min(130, int(900 / max(1, n))); gap = int(tile * .1); tot = n * tile + (n - 1) * gap
+    n = len(chars); tile = min(p.get('tile', 130), int(900 / max(1, n))); gap = int(tile * .1); tot = n * tile + (n - 1) * gap
     x = 540 - tot / 2; cy = 640
     for i, ch in enumerate(chars):
         k = 1 if p.get('_first') else eb((t - .2 - i * .12) / .45)
@@ -119,8 +119,9 @@ def sc_tiles(L, d, t, dur, p):
                 card(d, [x, yy - tile * .62, x + tile, yy + tile * .62], fill=INK, r=tile * .18, sh=YEL, off=8, outline=INK, w=3)
                 text(d, (x + tile / 2, yy + 4), ch, tile * .85, YEL if i else col(p.get('color'), DN))
         x += tile + gap
-    if p.get('unit') and (t > .6 or p.get('_first')): text(d, (540, 820), p['unit'], 54, MUT, maxw=940)
-    if p.get('note') and t > p.get('note_at', 1.6): text(d, (540, 960), p['note'], 46, INK, maxw=940)
+    uy = max(820, cy + tile * .62 + 80)
+    if p.get('unit') and (t > .6 or p.get('_first')): text(d, (540, uy), p['unit'], 54, MUT, maxw=940)
+    if p.get('note') and t > p.get('note_at', 1.6): text(d, (540, uy + 140), p['note'], 46, INK, maxw=940)
 
 def sc_bars(L, d, t, dur, p):
     """Ranking bars. params: title, subtitle, items [{label, value, display?, highlight?, flag?}],
@@ -242,7 +243,7 @@ def sc_stack(L, d, t, dur, p):
 def sc_timeline(L, d, t, dur, p):
     """Vertical timeline. params: title, subtitle, events [{when, text, value?, color?}]"""
     kicker(d, p, 320)
-    ev = p['events']; n = len(ev); top, bot = 450, 1270; gap = (bot - top) / max(1, n - 1) if n > 1 else 0
+    ev = p['events']; n = len(ev); top, bot = p.get('top', 450), p.get('bot', 1270); gap = (bot - top) / max(1, n - 1) if n > 1 else 0
     x = 230; span = max(.8, (dur - 1.0)) / max(1, n)
     d.line([x, top, x, top + (bot - top) * eio(t / (span * n + .2))], fill=INK, width=8)
     for i, e in enumerate(ev):

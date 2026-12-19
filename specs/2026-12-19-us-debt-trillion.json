@@ -1,0 +1,133 @@
+{
+ "slug": "2026-12-19-us-debt-trillion",
+ "source": "Sources: US Treasury via AP/PBS & Bloomberg (Aug 2026), Fortune & Fox Business (Mar 2026), House Budget Cttee",
+ "ticker": [
+  [
+   "US DEBT AUG 2026",
+   "$40T"
+  ],
+  [
+   "MAR 2026",
+   "$39T"
+  ],
+  [
+   "OCT 2025",
+   "$38T"
+  ],
+  [
+   "2022",
+   "$30T"
+  ],
+  [
+   "1981",
+   "$1T"
+  ]
+ ],
+ "lines": [
+  {
+   "scene": 0,
+   "text": "The US debt took until nineteen eighty-one to reach one trillion dollars. In twenty twenty-six, it added a trillion in just five months."
+  },
+  {
+   "scene": 1,
+   "text": "Ten trillion in two thousand eight. Twenty in twenty seventeen. Thirty in twenty twenty-two."
+  },
+  {
+   "scene": 2,
+   "text": "Then March twenty twenty-six: thirty-nine. And in August: forty trillion dollars, for the first time ever."
+  },
+  {
+   "scene": 3,
+   "text": "Why? Washington spends far more than it collects, and interest on the debt keeps climbing."
+  },
+  {
+   "scene": 4,
+   "text": "Watch the speed, not just the size. Follow for more money facts."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "hero",
+   "params": {
+    "kicker": "+$1 TRILLION US DEBT",
+    "subtitle": "March to August 2026",
+    "value": 5,
+    "suffix": " MONTHS",
+    "color": "down",
+    "unit": "to add one trillion dollars",
+    "note": "The first trillion took until 1981",
+    "stamp": "$40 TRILLION",
+    "stamp_color": "down",
+    "note_at": -1,
+    "stamp_at": -1
+   },
+   "hits": [
+    5.2
+   ]
+  },
+  {
+   "type": "timeline",
+   "params": {
+    "title": "US NATIONAL DEBT",
+    "subtitle": "first time crossing each mark",
+    "events": [
+     {
+      "when": "1981",
+      "text": "First trillion",
+      "value": "$1T"
+     },
+     {
+      "when": "2008",
+      "text": "Ten trillion",
+      "value": "$10T"
+     },
+     {
+      "when": "2017",
+      "text": "Twenty trillion",
+      "value": "$20T"
+     },
+     {
+      "when": "2022",
+      "text": "Thirty trillion",
+      "value": "$30T"
+     }
+    ],
+    "top": 520,
+    "bot": 1150
+   }
+  },
+  {
+   "type": "tiles",
+   "params": {
+    "kicker": "US DEBT, AUGUST 2026",
+    "digits": "40",
+    "unit": "TRILLION DOLLARS",
+    "note": "$39T was March 2026",
+    "note_at": 0.8,
+    "color": "down",
+    "tile": 300
+   },
+   "hits": [
+    3.6
+   ]
+  },
+  {
+   "type": "reasons",
+   "params": {
+    "title": "WHY SO FAST",
+    "items": [
+     "Spending > taxes",
+     "Rising interest"
+    ]
+   }
+  },
+  {
+   "type": "outro",
+   "params": {
+    "word": "SPEED",
+    "line": "$1 trillion every ~5 months",
+    "color": "down"
+   }
+  }
+ ]
+}
