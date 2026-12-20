@@ -42,6 +42,8 @@ python3 kit/build.py work/spec.json           # work/out/<slug>.mp4  (~30 s to r
 | timeline | vertical timeline | title, subtitle, events [{when, text, value, color}] (max 6) |
 | reasons | up to 4 numbered cause cards | title, items [str] |
 | outro | takeaway word + follow button | word, line, color, button, button_at |
+| drop | market quote card: big number counts (up or down), red ▼ badge, sparkline falling off a cliff | kicker, subtitle, label, value, from, prefix, suffix, decimals, display, badge, unit, note, note_at, color, seed |
+| board | quote-terminal rows, label left / value flips in right (max 4) | title, subtitle, rows [{label, value, color, sub}], row_h, top, stamp, stamp_color, stamp_at |
 
 New scene types: add a `sc_<name>(L, d, t, dur, p)` function to onenumber.py and register it in SCENES. Keep content between y 280-1320 and x 60-1000 (captions, source line and YouTube buttons are below). Use F(), text(), card(), heronum(), fit() and the colour constants so the brand stays identical.
 

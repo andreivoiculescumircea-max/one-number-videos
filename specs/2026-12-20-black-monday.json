@@ -1,0 +1,53 @@
+{
+ "slug": "2026-12-20-black-monday",
+ "source": "Sources: Guinness World Records, Federal Reserve History, CNN; Dow close Dec 18 2026: AP, Xinhua; SEC Investor.gov",
+ "ticker": [
+  ["DOW DEC 18 2026", "49,574.63"],
+  ["S&P 500", "7,301.33"],
+  ["NASDAQ", "24,888.18"],
+  ["DOW OCT 19 1987", "1,738.74"],
+  ["BLACK MONDAY", "-22.61%"]
+ ],
+ "lines": [
+  {"scene": 0, "text": "On a single day in nineteen eighty-seven, the Dow Jones lost twenty-two point six percent."},
+  {"scene": 1, "text": "The same drop today? The Dow would lose more than eleven thousand points before the closing bell."},
+  {"scene": 2, "text": "October nineteenth, nineteen eighty-seven. Black Monday. Down five hundred eight points. Still the worst day in its history."},
+  {"scene": 3, "text": "Why? Automatic computer selling fed a global panic. Now a twenty percent drop shuts US stocks for the day."},
+  {"scene": 4, "text": "Crashes are rare, but they are real. Follow for more money facts."}
+ ],
+ "scenes": [
+  {"type": "drop", "params": {
+    "kicker": "BLACK MONDAY", "subtitle": "October 19, 1987",
+    "label": "DOW JONES", "badge": "ONE DAY",
+    "value": 22.6, "from": 0, "prefix": "-", "suffix": "%", "decimals": 1,
+    "unit": "in a single trading day",
+    "note": "The Dow's biggest one-day % fall ever",
+    "color": "down", "seed": 3}},
+  {"type": "drop", "params": {
+    "kicker": "SAME DROP TODAY?", "subtitle": "Dow close Dec 18, 2026: 49,574.63",
+    "label": "DOW JONES", "badge": "-11,209 PTS",
+    "value": 38366, "from": 49575, "decimals": 0,
+    "unit": "a 22.61% fall from 49,575",
+    "note": "More than 11,000 points gone in one day",
+    "note_at": 2.4, "color": "down", "seed": 11},
+   "hits": [2.4]},
+  {"type": "board", "params": {
+    "title": "OCT 19, 1987", "subtitle": "Dow Jones Industrial Average",
+    "row_h": 190, "rows": [
+     {"label": "POINTS", "value": "-508", "color": "down"},
+     {"label": "PERCENT", "value": "-22.61%", "color": "down"},
+     {"label": "CLOSE", "value": "1,738.74"}
+    ],
+    "stamp": "RECORD % FALL", "stamp_color": "down"},
+   "hits": [3.4]},
+  {"type": "board", "params": {
+    "title": "CIRCUIT BREAKERS", "subtitle": "US market-wide halts today (S&P 500 drop)",
+    "row_h": 190, "rows": [
+     {"label": "-7%", "value": "15-MIN HALT", "color": "orange"},
+     {"label": "-13%", "value": "15-MIN HALT", "color": "orange"},
+     {"label": "-20%", "value": "CLOSED FOR DAY", "color": "down"}
+    ]}},
+  {"type": "outro", "params": {
+    "word": "RARE", "line": "...but real. Worst day: -22.6%", "color": "down"}}
+ ]
+}

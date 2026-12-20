@@ -285,8 +285,81 @@ def sc_outro(L, d, t, dur, p):
         card(d, [540 - 320 * s, 1060 - 75 * s, 540 + 320 * s, 1060 + 75 * s], fill=YEL, r=75)
         if s > .2: text(d, (540, 1062), b, 76 * s, INK)
 
+def _spark(n=46, seed=3, crash=.72):
+    """Deterministic market-ish path: drifts sideways, then a cliff after `crash` (0-1)."""
+    rs = random.Random(seed); v = 0.0; out = []
+    for i in range(n):
+        x = i / (n - 1)
+        if x < crash: v += rs.uniform(-.05, .055)
+        else: v -= rs.uniform(.09, .2)
+        out.append(v)
+    lo, hi = min(out), max(out); return [(o - lo) / (hi - lo or 1) for o in out]
+
+def sc_drop(L, d, t, dur, p):
+    """Market crash board: a quote card whose big number counts down, a red % badge and a
+    sparkline that falls off a cliff. params: kicker, subtitle, label, value, from, prefix, suffix,
+    decimals, display, badge, unit, note, note_at, color, seed"""
+    kicker(d, p)
+    first = p.get('_first'); c = col(p.get('color'), DN)
+    card(d, [60, 460, 1020, 1240], r=40)
+    text(d, (110, 535), p.get('label', ''), 46, INK, 'lm', maxw=480)
+    if p.get('badge'):
+        bk = 1 if first else eb((t - .5) / .4)
+        if bk > 0:
+            sz = fit(p['badge'], 46, 380); bw = tw(p['badge'], sz) + 90; x1 = 970; cy = 535
+            card(d, [x1 - bw * bk, cy - 42, x1, cy + 42], fill=c, r=42, off=8)
+            if bk > .6:
+                ax = x1 - bw + 34; d.polygon([(ax - 14, cy - 10), (ax + 14, cy - 10), (ax, cy + 14)], fill=WHITE)
+                text(d, (ax + 26, cy + 2), p['badge'], sz, WHITE, 'lm')
+    d.line([110, 590, 970, 590], fill=LINE, width=4)
+    v, done = countval(p, t, .4, 1.8)
+    s = p['display'] if (done and p.get('display')) else numstr(p, v)
+    heronum(d, 540, 720, s, 210, c, maxw=860)
+    if p.get('unit'): text(d, (540, 850), p['unit'], 44, MUT, maxw=860)
+    pts = _spark(seed=p.get('seed', 3)); n = len(pts)
+    X0, X1, Y0, Y1 = 120, 960, 1120, 910
+    P = [(lerp(X0, X1, i / (n - 1)), lerp(Y0, Y1, v)) for i, v in enumerate(pts)]
+    k = 1 if first else eio((t - .3) / min(2.0, max(.8, dur * .5)))
+    m = max(2, int(k * (n - 1)) + 1); seg = P[:m]
+    for gy in (Y1, (Y0 + Y1) / 2, Y0): d.line([X0, gy, X1, gy], fill=LINE, width=2)
+    A = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(A).polygon(seg + [(seg[-1][0], Y0 + 10), (X0, Y0 + 10)], fill=c + (50,))
+    L.alpha_composite(A)
+    d.line(seg, fill=INK, width=16, joint='curve'); d.line(seg, fill=c, width=8, joint='curve')
+    hx, hy = seg[-1]; d.ellipse([hx - 16, hy - 16, hx + 16, hy + 16], fill=YEL, outline=INK, width=5)
+    na = p.get('note_at', 1.6)
+    if p.get('note') and (first or t > na):
+        a = 1 if first else eb((t - na) / .4); text(d, (540, 1185), p['note'], 40 * a + 1, INK, maxw=860)
+
+def sc_board(L, d, t, dur, p):
+    """Quote-terminal rows: label on the left, value flips in on the right.
+    params: title/kicker, subtitle, rows [{label, value, color?, sub?}] (max 4), stamp, stamp_color, stamp_at"""
+    kicker(d, p, 320)
+    rows = p['rows'][:4]; n = len(rows); hgt = p.get('row_h', 165); gap = 34
+    y0 = p.get('top', 470); span = min(.9, max(.35, (dur - 1.5) / max(1, n)))
+    for i, r in enumerate(rows):
+        k = 1 if p.get('_first') else eb((t - .2 - i * span) / .45)
+        if k <= 0: continue
+        y = y0 + i * (hgt + gap); x = (1 - k) * -900
+        card(d, [60 + x, y, 1020 + x, y + hgt], fill=PAN, r=30)
+        d.rectangle([60 + x + 4, y + 4, 60 + x + 26, y + hgt - 4], fill=col(r.get('color'), INK))
+        ly = y + hgt / 2 - (16 if r.get('sub') else 0)
+        text(d, (110 + x, ly), r['label'], 48, INK, 'lm', maxw=420)
+        if r.get('sub'): text(d, (110 + x, ly + 50), r['sub'], 30, MUT, 'lm', maxw=420)
+        vk = 1 if p.get('_first') else cl((t - .45 - i * span) / .25)
+        if vk > 0:
+            sz = fit(r['value'], 72, 430)
+            vh = sz * vk
+            text(d, (970 + x, y + hgt / 2), r['value'], vh + 1, col(r.get('color'), INK), 'rm')
+    sa = p.get('stamp_at', min(dur - .8, .4 + n * span + .3))
+    if p.get('stamp') and (p.get('_first') or t > sa):
+        s2 = 1 if p.get('_first') else eb((t - sa) / .45); sz = fit(p['stamp'], 90, 760); w = tw(p['stamp'], sz) + 80
+        cy = y0 + n * (hgt + gap) + 70
+        card(d, [540 - w / 2 * s2, cy - 70 * s2, 540 + w / 2 * s2, cy + 70 * s2], fill=col(p.get('stamp_color'), DN), r=46)
+        if s2 > .2: text(d, (540, cy), p['stamp'], sz * s2, WHITE)
+
 SCENES = dict(hero=sc_hero, tiles=sc_tiles, bars=sc_bars, line=sc_line, split=sc_split,
-              stack=sc_stack, timeline=sc_timeline, reasons=sc_reasons, outro=sc_outro)
+              stack=sc_stack, timeline=sc_timeline, reasons=sc_reasons, outro=sc_outro,
+              drop=sc_drop, board=sc_board)
 
 # ---------------- chrome ----------------
 class Chrome:
