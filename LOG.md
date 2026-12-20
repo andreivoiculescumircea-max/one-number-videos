@@ -4,3 +4,12 @@
 | 2026-12-17 | Venezuela bolívar & Iran rial vs USD | melting bill, coin grid, line chart, counter | 029YZNd5Hqo | 1 Dollar = 3,000,000 Rial? How Money Melts |
 | 2026-12-18 | EU minimum wages (Luxembourg vs Bulgaria, Romania; Eurostat Jul 2026) | split (cover), bars ranking, bill stacks, outro | LnE-SHOlPqk | €2,771 vs €620: Europe's Minimum Wage Gap Is 4.5x 💶 |
 | 2026-12-19 | US national debt: $1T took until 1981, $39T→$40T in ~5 months (Treasury via AP/Bloomberg, Aug 2026) | hero (cover), timeline, tiles, reasons, outro | Kib1-HsYPBI | The First $1 Trillion Took Until 1981. Now: 5 Months 💸 |
+| 2026-12-20 | Black Monday 1987: Dow -22.61% / -508 pts in one day; = -11,209 pts from 49,574.63 (Dec 18 2026); circuit breakers (Guinness, Fed History, CNN, AP, Xinhua, SEC) | drop (cover, NEW), drop, board (NEW) x2, outro | WotfYhVsL2A | The Dow Lost 22.6% in ONE Day. Today That's 11,000+ Points 📉 |
+
+## Learnings
+_2026-12-20 (data: last 14 days via Windsor; only 029YZNd5Hqo has analytics yet: 7 views, 3 engaged, 76.8% avg viewed, 20 s avg duration, 0 likes/shares/subs). Sample far too small to be conclusive; treat as provisional and re-check next Sunday._
+- Retention is not the problem yet; reach is. A 76.8% average view percentage on a ~26 s Short means people who see it mostly watch it. Keep videos at 25-28 s; don't pad toward 32.
+- Question-style hook with a shocking currency number ("1 Dollar = 3,000,000 Rial?") held viewers to 20 s on average. Keep putting the number in the first spoken line and on the cover.
+- 0 likes, 0 shares, 0 subs: the outro only asks to follow. Try ending on a sharper takeaway line that invites a reaction, without baiting.
+- The 12-18 and 12-19 uploads have no analytics rows yet (likely still processing/low reach). Next Sunday, compare hook styles: claim (12-18, 12-19, 12-20) vs question (12-17).
+- Rotate scene types: as of 12-20 the kit also has `drop` (crash quote card) and `board` (terminal rows); every older type was used 12-17..12-19.
