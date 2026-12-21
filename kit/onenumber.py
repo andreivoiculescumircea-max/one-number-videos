@@ -177,7 +177,7 @@ def sc_line(L, d, t, dur, p):
     hx, hy = seg[-1]; d.ellipse([hx - 20, hy - 20, hx + 20, hy + 20], fill=YEL, outline=INK, width=6)
     vi = min(n - 1, int(round(k * (n - 1))))
     lab = p.get('value_prefix', '') + fmt(lerp(vals[0], vals[-1], k) if p.get('interp') else vals[vi], p.get('decimals', 0)) + p.get('value_suffix', '')
-    text(d, (cl(hx, 220, 860), max(hy - 70, 450)), lab, 70, INK)
+    d.text((cl(hx, 220, 860), hy + 80 if (p.get('label_below') and k > .5) else max(hy - 70, 450)), lab, font=F(70), fill=INK, anchor='mm', stroke_width=6, stroke_fill=WHITE)
     every = p.get('label_every', n - 1) or 1
     for i in range(0, n, every):
         text(d, (P[i][0], 1220), str(pts[i][0]), 30, MUT)
@@ -357,9 +357,92 @@ def sc_board(L, d, t, dur, p):
         card(d, [540 - w / 2 * s2, cy - 70 * s2, 540 + w / 2 * s2, cy + 70 * s2], fill=col(p.get('stamp_color'), DN), r=46)
         if s2 > .2: text(d, (540, cy), p['stamp'], sz * s2, WHITE)
 
+def _bar(d, x, y, w, h, fill=YEL, part=1.0):
+    """Gold bar seen from the front (trapezoid). part < 1 leaves the right-hand slice as an empty outline."""
+    s = h * .28; o = max(3, h * .08); lw = max(2, int(h * .06))
+    P = [(x + s, y), (x + w - s, y), (x + w, y + h), (x, y + h)]
+    d.polygon([(a + o, b + o) for a, b in P], fill=INK)
+    d.polygon(P, fill=fill if part >= 1 else CREAM)
+    if part < 1:
+        c = x + w * part; top = min(c, x + w - s); yc = y if c <= x + w - s else y + h * (c - (x + w - s)) / s
+        d.polygon([(x + s, y), (top, y), (c, yc), (c, y + h), (x, y + h)], fill=fill)
+        d.line([c, yc, c, y + h], fill=DN, width=lw + 2)
+    d.line(P + [P[0]], fill=INK, width=lw, joint='curve')
+
+def sc_bullion(L, d, t, dur, p):
+    """What the same money buys, in gold bars: a grid of `count` bars vs one (partly filled) bar.
+    params: kicker, subtitle, then {label, value_label, count (<=100)}, now {label, value_label, part (0-1)}"""
+    kicker(d, p); first = p.get('_first')
+    a, b = p['then'], p['now']; n = int(min(100, a['count'])); cols = 20
+    card(d, [60, 455, 1020, 860], r=36)
+    text(d, (100, 515), a['label'], 50, INK, 'lm', maxw=300)
+    text(d, (980, 515), a['value_label'], 64, UP, 'rm', maxw=540)
+    bw, gx = 38, 6; x0 = 540 - (cols * (bw + gx) - gx) / 2
+    for i in range(n):
+        if not first and t < .2 + i * .012: break
+        _bar(d, x0 + (i % cols) * (bw + gx), 575 + (i // cols) * 52, bw, 32)
+    k = 1 if first else eb((t - 1.6) / .45)
+    if k > 0:
+        y = 910 + (1 - k) * 120
+        card(d, [60, y, 1020, y + 330], fill=(252, 244, 214), r=36)
+        text(d, (100, y + 60), b['label'], 50, INK, 'lm', maxw=300)
+        text(d, (980, y + 60), b['value_label'], 64, DN, 'rm', maxw=540)
+        _bar(d, 330, y + 125, 420, 160, part=b.get('part', 1))
+
+def sc_pricetag(L, d, t, dur, p):
+    """Old price gets struck out, new price slams in below. params: title, subtitle, old/new
+    {label, value, sub}, swap_at, stamp, stamp_color, stamp_at"""
+    kicker(d, p, 320); sw = p.get('swap_at', 2.0); o, n = p['old'], p['new']
+    k = eb((t - .15) / .45)
+    if k > 0:
+        x = (1 - k) * -900
+        P = [(60 + x, 580), (170 + x, 450), (1010 + x, 450), (1010 + x, 710), (170 + x, 710)]
+        d.polygon([(a + 12, b + 12) for a, b in P], fill=INK); d.polygon(P, fill=PAN)
+        d.line(P + [P[0]], fill=INK, width=7, joint='curve'); d.ellipse([125 + x, 560, 165 + x, 600], fill=CREAM, outline=INK, width=6)
+        text(d, (205 + x, 545), o['label'], 48, INK, 'lm', maxw=350)
+        if o.get('sub'): text(d, (205 + x, 610), o['sub'], 32, MUT, 'lm', maxw=350)
+        sz = text(d, (960 + x, 580), o['value'], 170, INK, 'rm', maxw=380); w = tw(o['value'], sz)
+        q = eo((t - sw) / .3)
+        if q > 0: d.line([960 - w - 20, 610, lerp(960 - w - 20, 980, q), lerp(610, 550, q)], fill=DN, width=18)
+    k = eb((t - sw - .2) / .4)
+    if k > 0:
+        cy = 910; w, h = 480 * k, 135 * k
+        card(d, [540 - w, cy - h, 540 + w, cy + h], fill=YEL, r=36)
+        if k > .3:
+            text(d, (540, cy - 82 * k), n['label'], 42 * k, INK, maxw=860); text(d, (540, cy + 30 * k), n['value'], 170 * k, INK, maxw=860)
+    sa = p.get('stamp_at', sw + 1.6)
+    if p.get('stamp') and t > sa:
+        s2 = eb((t - sa) / .45); sz = fit(p['stamp'], 110, 700); w = tw(p['stamp'], sz) + 90
+        card(d, [540 - w / 2 * s2, 1180 - 80 * s2, 540 + w / 2 * s2, 1180 + 80 * s2], fill=col(p.get('stamp_color'), UP), r=50)
+        if s2 > .2: text(d, (540, 1180), p['stamp'], sz * s2, WHITE)
+
+def sc_calendar(L, d, t, dur, p):
+    """Tear-off calendar page for one key date. params: title, subtitle, month, day, year, weekday,
+    stamp, stamp_color, stamp_at, note, note_at"""
+    kicker(d, p, 320); k = eb((t - .1) / .5)
+    if k <= 0: return
+    y = 450 + (1 - k) * 160
+    for j in (2, 1): card(d, [230 + j * 10, y + j * 12, 850 + j * 10, y + 580 + j * 12], r=36, off=0)
+    card(d, [230, y, 850, y + 580], r=36)
+    d.rounded_rectangle([230, y, 850, y + 130], 36, fill=DN, outline=INK, width=7); d.rectangle([234, y + 90, 846, y + 130], fill=DN)
+    d.line([230, y + 130, 850, y + 130], fill=INK, width=7)
+    for x in (360, 720): d.rounded_rectangle([x - 14, y - 34, x + 14, y + 34], 14, fill=INK)
+    text(d, (540, y + 72), p['month'], 74, WHITE, maxw=540)
+    text(d, (540, y + 300), str(p['day']), 270, INK)
+    text(d, (540, y + 465), str(p['year']), 80, INK)
+    if p.get('weekday'): text(d, (540, y + 532), p['weekday'], 34, MUT)
+    sa = p.get('stamp_at', 1.5)
+    if t > sa:
+        s2 = eb((t - sa) / .4); sz = fit(p['stamp'], 92, 800); w = tw(p['stamp'], sz) + 80; cy = 1138
+        card(d, [540 - w / 2 * s2, cy - 72 * s2, 540 + w / 2 * s2, cy + 72 * s2], fill=col(p.get('stamp_color'), INK), sh=YEL, r=30)
+        if s2 > .2: text(d, (540, cy), p['stamp'], sz * s2, WHITE)
+    na = p.get('note_at', sa + 1)
+    if p.get('note') and t > na: text(d, (540, 1255), p['note'], 42 * eb((t - na) / .4) + 1, INK, maxw=940)
+
 SCENES = dict(hero=sc_hero, tiles=sc_tiles, bars=sc_bars, line=sc_line, split=sc_split,
               stack=sc_stack, timeline=sc_timeline, reasons=sc_reasons, outro=sc_outro,
-              drop=sc_drop, board=sc_board)
+              drop=sc_drop, board=sc_board, bullion=sc_bullion,
+              pricetag=sc_pricetag, calendar=sc_calendar)
 
 # ---------------- chrome ----------------
 class Chrome:

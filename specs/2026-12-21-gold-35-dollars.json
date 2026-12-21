@@ -1,0 +1,258 @@
+{
+ "slug": "2026-12-21-gold-35-dollars",
+ "source": "Sources: Fed History, US State Dept, Reuters, LBMA yearly averages (Dec 2026)",
+ "ticker": [
+  [
+   "GOLD DEC 21 2026",
+   "$3,673.54"
+  ],
+  [
+   "SILVER",
+   "$43.27"
+  ],
+  [
+   "PLATINUM",
+   "$1,340.58"
+  ],
+  [
+   "GOLD RECORD JAN 2026",
+   "$5,594.82"
+  ],
+  [
+   "GOLD 1971 OFFICIAL",
+   "$35"
+  ]
+ ],
+ "lines": [
+  {
+   "scene": 0,
+   "text": "In nineteen seventy-one, thirty-five hundred dollars equaled one hundred ounces of gold. Today? Not even one."
+  },
+  {
+   "scene": 1,
+   "text": "The official price was thirty-five dollars an ounce. Now gold trades above thirty-six hundred. Over one hundred times more."
+  },
+  {
+   "scene": 2,
+   "text": "What changed? On August fifteenth, nineteen seventy-one, President Nixon stopped swapping dollars for gold. America didn't have enough of it."
+  },
+  {
+   "scene": 3,
+   "text": "But gold can sink too. From nineteen eighty to two thousand one, its average price fell by more than half."
+  },
+  {
+   "scene": 4,
+   "text": "A fixed price is only a promise. Follow for more money facts."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "bullion",
+   "params": {
+    "kicker": "$3,500 IN GOLD",
+    "subtitle": "1971 official price vs Dec 21, 2026 spot price",
+    "then": {
+     "label": "1971",
+     "value_label": "100 OUNCES",
+     "count": 100
+    },
+    "now": {
+     "label": "TODAY",
+     "value_label": "0.95 OUNCE",
+     "part": 0.953
+    }
+   }
+  },
+  {
+   "type": "pricetag",
+   "params": {
+    "title": "ONE OUNCE OF GOLD",
+    "subtitle": "US dollars per troy ounce",
+    "old": {
+     "label": "1971",
+     "value": "$35",
+     "sub": "official US price"
+    },
+    "new": {
+     "label": "SPOT PRICE, DEC 21 2026",
+     "value": "$3,673.54"
+    },
+    "swap_at": 2.9,
+    "stamp": "OVER 100x",
+    "stamp_color": "up",
+    "stamp_at": 5.0
+   },
+   "hits": [
+    5.0
+   ]
+  },
+  {
+   "type": "calendar",
+   "params": {
+    "title": "THE GOLD WINDOW SHUTS",
+    "subtitle": "Foreign governments could swap $35 for an ounce",
+    "month": "AUGUST",
+    "day": 15,
+    "year": 1971,
+    "weekday": "SUNDAY",
+    "stamp": "NO MORE GOLD FOR $",
+    "stamp_color": "ink",
+    "stamp_at": 4,
+    "note": "Too many dollars, not enough gold",
+    "note_at": 5.6
+   }
+  },
+  {
+   "type": "line",
+   "params": {
+    "title": "GOLD CAN SINK TOO",
+    "subtitle": "Yearly average per ounce: $615 in 1980, $271 in 2001",
+    "points": [
+     [
+      "1971",
+      41
+     ],
+     [
+      "1972",
+      58
+     ],
+     [
+      "1973",
+      97
+     ],
+     [
+      "1974",
+      159
+     ],
+     [
+      "1975",
+      161
+     ],
+     [
+      "1976",
+      125
+     ],
+     [
+      "1977",
+      148
+     ],
+     [
+      "1978",
+      193
+     ],
+     [
+      "1979",
+      307
+     ],
+     [
+      "1980",
+      615
+     ],
+     [
+      "1981",
+      460
+     ],
+     [
+      "1982",
+      376
+     ],
+     [
+      "1983",
+      424
+     ],
+     [
+      "1984",
+      361
+     ],
+     [
+      "1985",
+      317
+     ],
+     [
+      "1986",
+      368
+     ],
+     [
+      "1987",
+      447
+     ],
+     [
+      "1988",
+      437
+     ],
+     [
+      "1989",
+      381
+     ],
+     [
+      "1990",
+      383
+     ],
+     [
+      "1991",
+      362
+     ],
+     [
+      "1992",
+      344
+     ],
+     [
+      "1993",
+      360
+     ],
+     [
+      "1994",
+      384
+     ],
+     [
+      "1995",
+      384
+     ],
+     [
+      "1996",
+      388
+     ],
+     [
+      "1997",
+      331
+     ],
+     [
+      "1998",
+      294
+     ],
+     [
+      "1999",
+      279
+     ],
+     [
+      "2000",
+      279
+     ],
+     [
+      "2001",
+      271
+     ]
+    ],
+    "value_prefix": "$",
+    "label_every": 10,
+    "color": "down",
+    "stamp": "-56%",
+    "stamp_color": "down",
+    "stamp_x": 720,
+    "stamp_at": 4.0,
+    "label_below": true
+   },
+   "hits": [
+    4.0
+   ]
+  },
+  {
+   "type": "outro",
+   "params": {
+    "word": "$35",
+    "line": "A fixed price is only a promise",
+    "color": "down"
+   }
+  }
+ ]
+}

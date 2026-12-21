@@ -36,7 +36,7 @@ python3 kit/build.py work/spec.json           # work/out/<slug>.mp4  (~30 s to r
 | hero | one big number counting up | kicker, subtitle, flag, value, from, prefix, suffix, decimals, display, unit, color, note, note_at, stamp, stamp_color, stamp_at |
 | tiles | digits dropping into black tiles | kicker, flag, subtitle, digits (string, e.g. "3,000,000"), unit, note, color |
 | bars | ranking bars (max 8 rows) | title, subtitle, items [{label, value, display, highlight, color}], prefix, suffix, decimals, unit, sort, max_value, good_is_up |
-| line | line chart drawing itself | title, subtitle, points [[label, value], ...], value_prefix, value_suffix, decimals, unit, stamp, stamp_color, stamp_x, color, ymin, label_every |
+| line | line chart drawing itself | title, subtitle, points [[label, value], ...], value_prefix, value_suffix, decimals, unit, stamp, stamp_color, stamp_x, color, ymin, label_every, label_below (value label under the dot in the 2nd half, for falling lines) |
 | split | two cards, A vs B | title, subtitle, left/right {label, value, prefix, suffix, decimals, display, sub, color, flag}, verdict, verdict_at |
 | stack | two piles of coins or bills | title, subtitle, item ("coin"/"bill"), left/right {label, count (<=40 drawn), value_label, color}, note |
 | timeline | vertical timeline | title, subtitle, events [{when, text, value, color}] (max 6) |
@@ -44,6 +44,9 @@ python3 kit/build.py work/spec.json           # work/out/<slug>.mp4  (~30 s to r
 | outro | takeaway word + follow button | word, line, color, button, button_at |
 | drop | market quote card: big number counts (up or down), red ▼ badge, sparkline falling off a cliff | kicker, subtitle, label, value, from, prefix, suffix, decimals, display, badge, unit, note, note_at, color, seed |
 | board | quote-terminal rows, label left / value flips in right (max 4) | title, subtitle, rows [{label, value, color, sub}], row_h, top, stamp, stamp_color, stamp_at |
+| bullion | grid of gold bars (then) vs one partly filled bar (now) | kicker, subtitle, then {label, value_label, count <=100}, now {label, value_label, part 0-1} |
+| pricetag | old price tag struck out, new price slams in | title, subtitle, old {label, value, sub}, new {label, value}, swap_at, stamp, stamp_color, stamp_at |
+| calendar | tear-off calendar page for one key date | title, subtitle, month, day, year, weekday, stamp, stamp_color, stamp_at, note, note_at |
 
 New scene types: add a `sc_<name>(L, d, t, dur, p)` function to onenumber.py and register it in SCENES. Keep content between y 280-1320 and x 60-1000 (captions, source line and YouTube buttons are below). Use F(), text(), card(), heronum(), fit() and the colour constants so the brand stays identical.
 
