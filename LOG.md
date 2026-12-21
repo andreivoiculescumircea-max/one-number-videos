@@ -5,6 +5,7 @@
 | 2026-12-18 | EU minimum wages (Luxembourg vs Bulgaria, Romania; Eurostat Jul 2026) | split (cover), bars ranking, bill stacks, outro | LnE-SHOlPqk | €2,771 vs €620: Europe's Minimum Wage Gap Is 4.5x 💶 |
 | 2026-12-19 | US national debt: $1T took until 1981, $39T→$40T in ~5 months (Treasury via AP/Bloomberg, Aug 2026) | hero (cover), timeline, tiles, reasons, outro | Kib1-HsYPBI | The First $1 Trillion Took Until 1981. Now: 5 Months 💸 |
 | 2026-12-20 | Black Monday 1987: Dow -22.61% / -508 pts in one day; = -11,209 pts from 49,574.63 (Dec 18 2026); circuit breakers (Guinness, Fed History, CNN, AP, Xinhua, SEC) | drop (cover, NEW), drop, board (NEW) x2, outro | WotfYhVsL2A | The Dow Lost 22.6% in ONE Day. Today That's 11,000+ Points 📉 |
+| 2026-12-21 | Gold: $35/oz official 1971 vs $3,673.54 spot Dec 21 2026; $3,500 = 100 oz then, 0.95 oz now; 1980-2001 yearly avg -56% (Fed History, State Dept, Reuters, LBMA) | bullion (cover, NEW), pricetag (NEW), calendar (NEW), line, outro | dUhjbTTPB4Y | $3,500 Was Worth 100 Ounces of Gold. Today? Not Even One 🪙 |
 
 ## Learnings
 _2026-12-20 (data: last 14 days via Windsor; only 029YZNd5Hqo has analytics yet: 7 views, 3 engaged, 76.8% avg viewed, 20 s avg duration, 0 likes/shares/subs). Sample far too small to be conclusive; treat as provisional and re-check next Sunday._
