@@ -1,0 +1,139 @@
+{
+ "slug": "2026-12-22-china-us-debt",
+ "source": "Sources: US Treasury TIC data (Dec 2026), SCMP, Finimize (Dec 2026), Bloomberg (Feb 2026), Atlantic Council (Feb 2026)",
+ "ticker": [
+  [
+   "CHINA HOLDS (OCT 2026)",
+   "$558.7B"
+  ],
+  [
+   "JAPAN",
+   "$1.094T"
+  ],
+  [
+   "UK",
+   "$944.9B"
+  ],
+  [
+   "ALL FOREIGN",
+   "$9.326T"
+  ],
+  [
+   "CHINA NOV 2013",
+   "$1.317T"
+  ]
+ ],
+ "lines": [
+  {
+   "scene": 0,
+   "text": "China once held one point three trillion dollars of US debt. Today? Less than half."
+  },
+  {
+   "scene": 1,
+   "text": "It used to be the biggest foreign lender to America. Now Japan is first, Britain second, China third."
+  },
+  {
+   "scene": 2,
+   "text": "November twenty thirteen: one point three one seven trillion. October twenty twenty-six: five hundred fifty-eight point seven billion."
+  },
+  {
+   "scene": 2,
+   "text": "Meanwhile, Beijing has been buying gold to rely less on the dollar."
+  },
+  {
+   "scene": 3,
+   "text": "Who lends to America is quietly changing. Follow for more money facts."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "stack",
+   "params": {
+    "title": "CHINA'S PILE OF US DEBT",
+    "subtitle": "US Treasuries held by China",
+    "item": "bill",
+    "left": {
+     "label": "NOV 2013",
+     "count": 21,
+     "value_label": "$1.317T"
+    },
+    "right": {
+     "label": "OCT 2026",
+     "count": 9,
+     "value_label": "$558.7B",
+     "color": "down"
+    },
+    "note": "LESS THAN HALF"
+   }
+  },
+  {
+   "type": "bars",
+   "params": {
+    "title": "WHO HOLDS THE MOST US DEBT",
+    "subtitle": "Treasuries held, October 2026",
+    "items": [
+     {
+      "label": "Japan",
+      "value": 1094.0,
+      "display": "$1.094T"
+     },
+     {
+      "label": "Britain",
+      "value": 944.9,
+      "display": "$944.9B"
+     },
+     {
+      "label": "China",
+      "value": 558.7,
+      "display": "$558.7B",
+      "highlight": true
+     }
+    ],
+    "prefix": "$",
+    "suffix": "B",
+    "top": 500,
+    "row_h": 230,
+    "font": 52
+   }
+  },
+  {
+   "type": "split",
+   "params": {
+    "title": "CHINA'S US TREASURIES",
+    "subtitle": "Official US Treasury data",
+    "left": {
+     "label": "NOV 2013",
+     "value": 1317,
+     "display": "$1.317T",
+     "prefix": "$",
+     "suffix": "B",
+     "color": "up",
+     "sub": "near its peak"
+    },
+    "right": {
+     "label": "OCT 2026",
+     "value": 558.7,
+     "decimals": 1,
+     "display": "$558.7B",
+     "prefix": "$",
+     "suffix": "B",
+     "color": "down",
+     "sub": "lowest since 2008"
+    },
+    "verdict": "DOWN 58%",
+    "verdict_at": 5.2
+   },
+   "hits": [
+    5.2
+   ]
+  },
+  {
+   "type": "outro",
+   "params": {
+    "word": "-58%",
+    "line": "Who lends to America is changing",
+    "color": "down"
+   }
+  }
+ ]
+}

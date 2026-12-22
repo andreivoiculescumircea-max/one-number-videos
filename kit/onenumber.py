@@ -125,11 +125,12 @@ def sc_tiles(L, d, t, dur, p):
 
 def sc_bars(L, d, t, dur, p):
     """Ranking bars. params: title, subtitle, items [{label, value, display?, highlight?, flag?}],
-    unit, sort (default True), max_value"""
+    unit, sort (default True), max_value, top (y of first row), row_h (max row height), font"""
     kicker(d, p, 320)
     items = list(p['items'])
     if p.get('sort', True): items.sort(key=lambda r: -float(r['value']))
-    n = len(items); top, bot = 440, 1290; rh = min(120, (bot - top) / max(1, n)); bh = rh * .62
+    n = len(items); top, bot = p.get('top', 440), 1290; rh = min(p.get('row_h', 120), (bot - top) / max(1, n)); bh = rh * .62
+    fs = p.get('font', 40)
     mx = float(p.get('max_value') or max(float(r['value']) for r in items) or 1)
     lw = 250; x0 = 60 + lw + 20; full = 1000 - x0 - 170
     for i, r in enumerate(items):
@@ -137,14 +138,14 @@ def sc_bars(L, d, t, dur, p):
         if k <= 0: continue
         hi = r.get('highlight'); c = DN if hi else (UP if p.get('good_is_up') else INK)
         c = col(r.get('color'), c)
-        lab = r['label']; text(d, (x0 - 20, y), lab, 40, INK, 'rm', maxw=lw - 10)
+        lab = r['label']; text(d, (x0 - 20, y), lab, fs, INK, 'rm', maxw=lw - 10)
         w = max(14, full * float(r['value']) / mx * k)
         d.rounded_rectangle([x0 + 8, y - bh / 2 + 8, x0 + w + 8, y + bh / 2 + 8], 12, fill=INK if not hi else YEL)
         d.rounded_rectangle([x0, y - bh / 2, x0 + w, y + bh / 2], 12, fill=c, outline=INK, width=4)
         if k > .5:
             v = float(r['value']) * k
             s = r.get('display') if (k >= 1 and r.get('display')) else (p.get('prefix', '') + fmt(v, p.get('decimals', 0)) + p.get('suffix', ''))
-            text(d, (x0 + w + 22, y), s, 40, INK, 'lm', maxw=170)
+            text(d, (x0 + w + 22, y), s, fs, INK, 'lm', maxw=170)
     if p.get('unit'): text(d, (540, 1320), p['unit'], 34, MUT, maxw=940)
 
 def _nice(v):
@@ -228,17 +229,17 @@ def sc_stack(L, d, t, dur, p):
         q = p[side]; n = int(min(40, q['count'])); cx = 285 + i * 510; base = 1180
         step = 22 if item == 'coin' else 26
         for j in range(n):
-            k = eo((t - .3 - i * .25 - j * (1.6 / max(n, 1))) / .35)
+            k = 1 if p.get('_first') else eo((t - .3 - i * .25 - j * (1.6 / max(n, 1))) / .35)
             if k <= 0: break
             y = lerp(430, base - j * step, k)
             if item == 'coin': _coin(d, cx, y, 120, col(q.get('color'), YEL))
             else: _bill(d, cx, y, 300, 30, col(q.get('color'), (46, 200, 140)))
         text(d, (cx, 1250), q['label'], 44, INK, maxw=460)
-        if q.get('value_label') and t > 1.0:
+        if q.get('value_label') and (t > 1.0 or p.get('_first')):
             top = base - (n - 1) * step - 90
             card(d, [cx - 170, top - 50, cx + 170, top + 50], fill=INK, sh=YEL, off=8, r=24)
             text(d, (cx, top), q['value_label'], 50, WHITE, maxw=310)
-    if p.get('note') and t > 2.2: text(d, (540, 450), p['note'], 46, INK, maxw=940)
+    if p.get('note') and (t > 2.2 or p.get('_first')): text(d, (540, 450), p['note'], 46, INK, maxw=940)
 
 def sc_timeline(L, d, t, dur, p):
     """Vertical timeline. params: title, subtitle, events [{when, text, value?, color?}]"""

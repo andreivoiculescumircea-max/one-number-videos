@@ -35,10 +35,10 @@ python3 kit/build.py work/spec.json           # work/out/<slug>.mp4  (~30 s to r
 |---|---|---|
 | hero | one big number counting up | kicker, subtitle, flag, value, from, prefix, suffix, decimals, display, unit, color, note, note_at, stamp, stamp_color, stamp_at |
 | tiles | digits dropping into black tiles | kicker, flag, subtitle, digits (string, e.g. "3,000,000"), unit, note, color |
-| bars | ranking bars (max 8 rows) | title, subtitle, items [{label, value, display, highlight, color}], prefix, suffix, decimals, unit, sort, max_value, good_is_up |
+| bars | ranking bars (max 8 rows) | title, subtitle, items [{label, value, display, highlight, color}], prefix, suffix, decimals, unit, sort, max_value, good_is_up, top, row_h, font (for few, chunky rows) |
 | line | line chart drawing itself | title, subtitle, points [[label, value], ...], value_prefix, value_suffix, decimals, unit, stamp, stamp_color, stamp_x, color, ymin, label_every, label_below (value label under the dot in the 2nd half, for falling lines) |
 | split | two cards, A vs B | title, subtitle, left/right {label, value, prefix, suffix, decimals, display, sub, color, flag}, verdict, verdict_at |
-| stack | two piles of coins or bills | title, subtitle, item ("coin"/"bill"), left/right {label, count (<=40 drawn), value_label, color}, note |
+| stack | two piles of coins or bills (works as cover) | title, subtitle, item ("coin"/"bill"), left/right {label, count (<=40 coins, <=21 bills fit), value_label, color}, note |
 | timeline | vertical timeline | title, subtitle, events [{when, text, value, color}] (max 6) |
 | reasons | up to 4 numbered cause cards | title, items [str] |
 | outro | takeaway word + follow button | word, line, color, button, button_at |
