@@ -1,0 +1,130 @@
+{
+ "slug": "2026-12-23-nikkei-34-years",
+ "source": "Sources: Nikkei Inc., Nippon.com, Reuters, RNZ, Borse.it (Dec 2026)",
+ "ticker": [
+  [
+   "NIKKEI 225 (DEC 23)",
+   "60,196.63"
+  ],
+  [
+   "1989 RECORD",
+   "38,915.87"
+  ],
+  [
+   "2009 LOW",
+   "7,054.98"
+  ],
+  [
+   "VS 1989 PEAK",
+   "+55%"
+  ]
+ ],
+ "lines": [
+  {
+   "scene": 0,
+   "text": "Would you wait thirty-four years just to break even? Investors in Japanese stocks did."
+  },
+  {
+   "scene": 1,
+   "text": "December nineteen eighty-nine: the main Tokyo index closes at a record, thirty-eight thousand nine hundred sixteen."
+  },
+  {
+   "scene": 1,
+   "text": "Then the bubble in stocks and land burst. By March two thousand nine, it was down eighty-two percent."
+  },
+  {
+   "scene": 1,
+   "text": "It only beat that record in February twenty twenty-four."
+  },
+  {
+   "scene": 2,
+   "text": "Today, it closed above sixty thousand points."
+  },
+  {
+   "scene": 3,
+   "text": "Could you wait that long? Follow for more money facts."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "hero",
+   "params": {
+    "kicker": "JAPAN'S STOCK MARKET",
+    "subtitle": "Nikkei 225, from its 1989 peak",
+    "value": 34,
+    "display": "34",
+    "unit": "YEARS TO BREAK EVEN",
+    "note": "Dec 1989 record, beaten Feb 2024",
+    "stamp": "1989 - 2024",
+    "stamp_color": "down"
+   }
+  },
+  {
+   "type": "underwater",
+   "params": {
+    "title": "34 YEARS UNDERWATER",
+    "subtitle": "Nikkei 225 closes, key points only",
+    "record": {
+     "value": 38915.87,
+     "label": ""
+    },
+    "points": [
+     {
+      "x": 1989.99,
+      "value": 38915.87,
+      "label": "38,916",
+      "tag": "DEC 29, 1989"
+     },
+     {
+      "x": 2009.19,
+      "value": 7054.98,
+      "label": "7,055",
+      "tag": "MAR 2009: -82%"
+     },
+     {
+      "x": 2024.14,
+      "value": 39098.68,
+      "label": "39,099",
+      "tag": "FEB 22, 2024"
+     }
+    ],
+    "years": 34,
+    "counter_label": "YEARS BELOW THE RECORD",
+    "stamp": "NEW RECORD",
+    "at": [
+     0.4,
+     9.4,
+     13.0
+    ],
+    "stamp_x": 541,
+    "stamp_y": 825
+   },
+   "hits": [
+    13.2
+   ]
+  },
+  {
+   "type": "tiles",
+   "params": {
+    "kicker": "NIKKEI TODAY",
+    "subtitle": "Close, December 23, 2026",
+    "digits": "60,196",
+    "unit": "points",
+    "note": "55% above the 1989 peak",
+    "note_at": 1.2,
+    "color": "up"
+   },
+   "hits": [
+    0.9
+   ]
+  },
+  {
+   "type": "outro",
+   "params": {
+    "word": "34 YRS",
+    "line": "Could you wait that long?",
+    "color": "down"
+   }
+  }
+ ]
+}

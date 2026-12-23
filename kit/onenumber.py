@@ -94,11 +94,12 @@ def sc_hero(L, d, t, dur, p):
     heronum(d, 540, 640, s, 250 * (eb(t / .4) if (t < .4 and not p.get('_first')) else 1) + 1, col(p.get('color')))
     if p.get('unit'): text(d, (540, 830), p['unit'], 54, MUT, maxw=940)
     na = p.get('note_at', min(1.8, max(.5, dur * .45)))
-    if p.get('note') and t > na:
-        a = eb((t - na) / .4); text(d, (540, 960), p['note'], 46 * a + 1, INK, maxw=940)
+    first = p.get('_first')
+    if p.get('note') and (first or t > na):
+        a = 1 if first else eb((t - na) / .4); text(d, (540, 960), p['note'], 46 * a + 1, INK, maxw=940)
     sa = p.get('stamp_at', min(2.0, max(.6, dur * .55)))
-    if p.get('stamp') and t > sa:
-        s2 = eb((t - sa) / .45); sz = fit(p['stamp'], 110, 600); w = tw(p['stamp'], sz) + 80
+    if p.get('stamp') and (first or t > sa):
+        s2 = 1 if first else eb((t - sa) / .45); sz = fit(p['stamp'], 110, 600); w = tw(p['stamp'], sz) + 80
         cx, cy = 540, 1150
         card(d, [cx - w / 2 * s2, cy - 85 * s2, cx + w / 2 * s2, cy + 85 * s2], fill=col(p.get('stamp_color'), DN), r=50)
         if s2 > .2: text(d, (cx, cy), p['stamp'], sz * s2, WHITE)
@@ -440,10 +441,85 @@ def sc_calendar(L, d, t, dur, p):
     na = p.get('note_at', sa + 1)
     if p.get('note') and t > na: text(d, (540, 1255), p['note'], 42 * eb((t - na) / .4) + 1, INK, maxw=940)
 
+def sc_underwater(L, d, t, dur, p):
+    """'Underwater' chart: a dashed record line, a path through a few verified key points drawn
+    left to right, red fill wherever the path sits below the record, and a years-below-record
+    counter; a stamp slams in when the path climbs back over the record.
+    params: title, subtitle, record {value, label}, points [{x (e.g. year 2009.2), value, label,
+    tag}] (straight segments: key closes only), at [scene-seconds when the path reaches each point], years (counter max), counter_label, stamp,
+    stamp_color, draw (seconds to draw the path), note"""
+    kicker(d, p, 300)
+    first = p.get('_first'); pts = p['points']; rec = float(p['record']['value'])
+    xs = [float(q['x']) for q in pts]; vs = [float(q['value']) for q in pts]
+    step = _nice(max(vs + [rec]) * 1.12 / 4); ymax = step * 4
+    X0, X1, Y0, Y1 = 150, 930, 1170, 640
+    card(d, [60, 420, 1020, 1280], r=36)
+    for k in range(5):
+        y = lerp(Y0, Y1, k / 4); d.line([X0, y, X1, y], fill=LINE, width=2)
+        text(d, (X0 - 14, y), fmt(ymax * k / 4 / 1000, 0) + 'K', 26, MUT, 'rm', maxw=80)
+    px = lambda x: lerp(X0, X1, (x - xs[0]) / (xs[-1] - xs[0]))
+    py = lambda v: lerp(Y0, Y1, v / ymax)
+    ry = py(rec)
+    at = p.get('at')
+    if first: xcur = xs[-1]
+    elif at:
+        xcur = xs[0]
+        for i in range(len(at) - 1):
+            if t >= at[i]: xcur = lerp(xs[i], xs[i + 1], eio((t - at[i]) / max(.1, at[i + 1] - at[i])))
+    else: xcur = lerp(xs[0], xs[-1], eio((t - .3) / p.get('draw', min(4.5, max(1, dur * .7)))))
+    k = (xcur - xs[0]) / (xs[-1] - xs[0])
+    seg = []
+    for i in range(len(pts) - 1):
+        for s in range(40):
+            x = lerp(xs[i], xs[i + 1], s / 40)
+            if x > xcur: break
+            seg.append((px(x), py(lerp(vs[i], vs[i + 1], s / 40))))
+        else: continue
+        break
+    if xcur >= xs[-1]: seg.append((px(xs[-1]), py(vs[-1])))
+    if len(seg) < 2: seg = [(px(xs[0]), py(vs[0]))] * 2
+    A = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ad = ImageDraw.Draw(A)
+    for (xa, ya), (xb, yb) in zip(seg, seg[1:]):
+        ad.polygon([(xa, ry), (xb, ry), (xb, max(yb, ry)), (xa, max(ya, ry))], fill=DN + (70,))
+    L.alpha_composite(A)
+    x = X0
+    while x < X1:
+        d.line([x, ry, min(x + 26, X1), ry], fill=INK, width=6); x += 44
+    rl = p['record'].get('label', '')
+    if rl:
+        sz = fit(rl, 34, 600); w = tw(rl, sz)
+        card(d, [540 - w / 2 - 20, ry - 74, 540 + w / 2 + 20, ry - 22], fill=YEL, r=16, off=6, w=4)
+        text(d, (540, ry - 47), rl, sz, INK)
+    d.line(seg, fill=INK, width=20, joint='curve'); d.line(seg, fill=DN, width=10, joint='curve')
+    for i, q in enumerate(pts):
+        if xs[i] > xcur + 1e-6 or not q.get('label'): continue
+        qx, qy = px(xs[i]), py(vs[i])
+        d.ellipse([qx - 17, qy - 17, qx + 17, qy + 17], fill=YEL, outline=INK, width=6)
+        below = qy > ry + 40
+        ly = qy + 62 if below else qy - 120
+        ax = cl(qx, 265, 850)
+        d.text((ax, ly), q['label'], font=F(52), fill=INK, anchor='mm', stroke_width=6, stroke_fill=WHITE)
+        if q.get('tag'): d.text((ax, ly + 46), q['tag'], font=F(30), fill=MUT, anchor='mm', stroke_width=5, stroke_fill=WHITE)
+    yrs = int(p.get('years', 0))
+    if yrs:
+        n = yrs if first else min(yrs, int((xcur - xs[0]) + 1e-6))
+        lab = p.get('counter_label', 'YEARS BELOW RECORD')
+        card(d, [110, 470, 970, 580], fill=INK, r=28, sh=YEL, off=8, w=3)
+        text(d, (150, 525), lab, 38, WHITE, 'lm', maxw=600)
+        text(d, (930, 527), str(n), 72, YEL, 'rm')
+    text(d, (X0, 1220), str(int(xs[0])), 30, MUT, 'lm'); text(d, (X1, 1220), str(int(xs[-1])), 30, MUT, 'rm')
+    if p.get('note'): text(d, (540, 1220), p['note'], 26, MUT, maxw=460)
+    if p.get('stamp') and k >= 1:
+        sa = at[-1] if at else .3 + p.get('draw', min(4.5, max(1, dur * .7)))
+        s2 = 1 if first else eb((t - sa) / .45); sz = fit(p['stamp'], 80, 380); w = tw(p['stamp'], sz) + 60
+        cx, cy = p.get('stamp_x', 560), p.get('stamp_y', 930)
+        card(d, [cx - w / 2 * s2, cy - 70 * s2, cx + w / 2 * s2, cy + 70 * s2], fill=col(p.get('stamp_color'), UP), r=44)
+        if s2 > .2: text(d, (cx, cy), p['stamp'], sz * s2, WHITE)
+
 SCENES = dict(hero=sc_hero, tiles=sc_tiles, bars=sc_bars, line=sc_line, split=sc_split,
               stack=sc_stack, timeline=sc_timeline, reasons=sc_reasons, outro=sc_outro,
               drop=sc_drop, board=sc_board, bullion=sc_bullion,
-              pricetag=sc_pricetag, calendar=sc_calendar)
+              pricetag=sc_pricetag, calendar=sc_calendar, underwater=sc_underwater)
 
 # ---------------- chrome ----------------
 class Chrome:

@@ -25,7 +25,7 @@ python3 kit/build.py work/spec.json           # work/out/<slug>.mp4  (~30 s to r
 
 - `lines`: the narration, 25-32 s total. Every scene needs at least one line; a scene lasts from its first line to the next scene's first line. Numbers must be written as words ("nine hundred thirty-eight"); build.py refuses digits and any word the voice can't say.
 - `hits`: optional seconds-into-scene for a camera punch + low boom (use 1-3 per video, on the big reveals).
-- Scene 0 is drawn in its final state from frame 1, so it doubles as the Short's cover: put the hook there.
+- Scene 0 is drawn in its final state from frame 1 (hero now shows its note and stamp there too), so it doubles as the Short's cover: put the hook there.
 - Colours: "ink", "up"/"green", "down"/"red", "yellow", "orange", "muted".
 - `flag`: list of stripe colours, e.g. [[255,205,0],[0,36,125],[207,20,43]] (horizontal stripes).
 
@@ -47,6 +47,7 @@ python3 kit/build.py work/spec.json           # work/out/<slug>.mp4  (~30 s to r
 | bullion | grid of gold bars (then) vs one partly filled bar (now) | kicker, subtitle, then {label, value_label, count <=100}, now {label, value_label, part 0-1} |
 | pricetag | old price tag struck out, new price slams in | title, subtitle, old {label, value, sub}, new {label, value}, swap_at, stamp, stamp_color, stamp_at |
 | calendar | tear-off calendar page for one key date | title, subtitle, month, day, year, weekday, stamp, stamp_color, stamp_at, note, note_at |
+| underwater | dashed record line, path through a few verified key points with red fill while below it, years-below-record counter, stamp when it climbs back (works as cover) | title, subtitle, record {value, label}, points [{x (year, e.g. 2009.19), value, label, tag}], at [scene-seconds per point, to sync with narration], years, counter_label, stamp, stamp_color, stamp_x, stamp_y, note |
 
 New scene types: add a `sc_<name>(L, d, t, dur, p)` function to onenumber.py and register it in SCENES. Keep content between y 280-1320 and x 60-1000 (captions, source line and YouTube buttons are below). Use F(), text(), card(), heronum(), fit() and the colour constants so the brand stays identical.
 
