@@ -1,0 +1,194 @@
+{
+ "slug": "2026-12-24-twelve-days-christmas",
+ "source": "Sources: PNC Christmas Price Index via PR Newswire, ConsumerAffairs, ABC6 (Dec 2026)",
+ "ticker": [
+  [
+   "12 DAYS OF XMAS 2026",
+   "$52,983.24"
+  ],
+  [
+   "VS 2025",
+   "+2.7%"
+  ],
+  [
+   "ALL 364 GIFTS",
+   "$223,602.76"
+  ],
+  [
+   "10 LORDS",
+   "$17,000"
+  ],
+  [
+   "12 DRUMMERS",
+   "+8.4%"
+  ]
+ ],
+ "lines": [
+  {
+   "scene": 0,
+   "text": "Every gift in The Twelve Days of Christmas would cost fifty-two thousand nine hundred eighty-three dollars this year."
+  },
+  {
+   "scene": 1,
+   "text": "The priciest? Ten lords a-leaping at seventeen thousand dollars, and seven swans at over thirteen thousand."
+  },
+  {
+   "scene": 2,
+   "text": "Now count every repeat in the song. All three hundred sixty-four gifts cost over two hundred twenty-three thousand dollars."
+  },
+  {
+   "scene": 3,
+   "text": "Why up? Performers got the biggest raises. Drummers, up eight point four percent."
+  },
+  {
+   "scene": 4,
+   "text": "Which gift would you skip? Follow for more money facts."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "receipt",
+   "params": {
+    "title": "THE 12 DAYS OF CHRISTMAS",
+    "subtitle": "One of each gift, 2026 prices",
+    "items": [
+     [
+      "Partridge in a pear tree",
+      "$430.18"
+     ],
+     [
+      "2 Turtle doves",
+      "$750.00"
+     ],
+     [
+      "3 French hens",
+      "$360.00"
+     ],
+     [
+      "4 Calling birds",
+      "$599.96"
+     ],
+     [
+      "5 Gold rings",
+      "$1,649.90"
+     ],
+     [
+      "6 Geese a-laying",
+      "$930.00"
+     ],
+     [
+      "7 Swans a-swimming",
+      "$13,387.50"
+     ],
+     [
+      "8 Maids a-milking",
+      "$156.16"
+     ],
+     [
+      "9 Ladies dancing",
+      "$9,193.44"
+     ],
+     [
+      "10 Lords a-leaping",
+      "$17,000.00"
+     ],
+     [
+      "11 Pipers piping",
+      "$4,076.10"
+     ],
+     [
+      "12 Drummers drumming",
+      "$4,450.00"
+     ]
+    ],
+    "total": "$52,983.24",
+    "stamp": "+2.7% VS 2025",
+    "stamp_color": "down"
+   }
+  },
+  {
+   "type": "board",
+   "params": {
+    "title": "THE PRICIEST GIFTS",
+    "subtitle": "2026 prices, one of each",
+    "rows": [
+     {
+      "label": "10 Lords",
+      "sub": "a-leaping",
+      "value": "$17,000",
+      "color": "down"
+     },
+     {
+      "label": "7 Swans",
+      "sub": "a-swimming",
+      "value": "$13,387.50",
+      "color": "orange"
+     }
+    ],
+    "row_h": 200,
+    "top": 500,
+    "stamp": "57% OF THE BILL",
+    "stamp_color": "ink"
+   },
+   "hits": [
+    1.6
+   ]
+  },
+  {
+   "type": "giftgrid",
+   "params": {
+    "title": "EVERY REPEAT COUNTED",
+    "subtitle": "1 + 2 + 3 ... gifts, all 12 days",
+    "count": 364,
+    "cols": 28,
+    "value": 223602.76,
+    "prefix": "$",
+    "display": "$223,603",
+    "unit": "FOR ALL 364 GIFTS",
+    "note": "vs $52,983 for one of each",
+    "color": "down",
+    "fill_dur": 2.6
+   },
+   "hits": [
+    3.4
+   ]
+  },
+  {
+   "type": "board",
+   "params": {
+    "title": "BIGGEST RAISES",
+    "subtitle": "Price change vs 2025",
+    "rows": [
+     {
+      "label": "12 Drummers",
+      "sub": "drumming",
+      "value": "+8.4%",
+      "color": "down"
+     },
+     {
+      "label": "11 Pipers",
+      "sub": "piping",
+      "value": "+7.3%",
+      "color": "orange"
+     },
+     {
+      "label": "5 Gold rings",
+      "sub": "goods",
+      "value": "0%",
+      "color": "up"
+     }
+    ],
+    "row_h": 160,
+    "top": 480
+   }
+  },
+  {
+   "type": "outro",
+   "params": {
+    "word": "$52,983",
+    "line": "Which gift would you skip?",
+    "color": "down"
+   }
+  }
+ ]
+}

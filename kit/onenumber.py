@@ -516,10 +516,73 @@ def sc_underwater(L, d, t, dur, p):
         card(d, [cx - w / 2 * s2, cy - 70 * s2, cx + w / 2 * s2, cy + 70 * s2], fill=col(p.get('stamp_color'), UP), r=44)
         if s2 > .2: text(d, (cx, cy), p['stamp'], sz * s2, WHITE)
 
+def sc_receipt(L, d, t, dur, p):
+    """Shop receipt printing line items, then a big TOTAL and a stamp (works as cover).
+    params: title/kicker, subtitle, items [[label, value], ...] (max 12), total_label, total,
+    total_color, stamp, stamp_color, stamp_at"""
+    kicker(d, p, 320); first = p.get('_first')
+    items = p['items'][:12]; n = len(items); rh = p.get('row_h', 47)
+    x0, x1, y0 = 150, 930, 450
+    yt = y0 + 40 + n * rh + 20; y1 = yt + 150
+    k = 1 if first else eo(t / .5); ybot = lerp(y0 + 60, y1, k)
+    P = [(x0, y0), (x1, y0), (x1, ybot)]
+    zz = 22; xs = x1
+    while xs > x0:
+        P.append((xs - zz / 2, ybot - 14)); xs -= zz; P.append((max(x0, xs), ybot))
+    P.append((x0, y0))
+    d.polygon([(a + 12, b + 12) for a, b in P], fill=INK); d.polygon(P, fill=PAN); d.line(P, fill=INK, width=6)
+    span = min(.12, max(.05, (dur * .45) / max(1, n)))
+    for i, (a, b) in enumerate(items):
+        if not first and t < .2 + i * span: break
+        y = y0 + 40 + i * rh + rh / 2
+        if y > ybot - 30: break
+        text(d, (x0 + 40, y), a, 34, INK, 'lm', maxw=470)
+        text(d, (x1 - 40, y), b, 34, INK, 'rm', maxw=240)
+    tk = 1 if first else eb((t - .3 - n * span) / .45)
+    if tk > 0 and ybot >= y1 - 1:
+        for xx in range(x0 + 30, x1 - 30, 28): d.line([xx, yt - 4, xx + 14, yt - 4], fill=INK, width=4)
+        text(d, (x0 + 40, yt + 62), p.get('total_label', 'TOTAL'), 52, INK, 'lm', maxw=260)
+        sz = fit(p['total'], 92, 470) * tk + 1
+        tw_ = tw(p['total'], sz); hl(d, x1 - 40 - tw_ / 2, yt + 62 + sz * .18, tw_, max(16, sz * .2))
+        text(d, (x1 - 40, yt + 62), p['total'], sz, col(p.get('total_color')), 'rm')
+    sa = p.get('stamp_at', .5 + n * span + .6)
+    if p.get('stamp') and (first or t > sa):
+        s2 = 1 if first else eb((t - sa) / .45); sz = fit(p['stamp'], 56, 440); w = tw(p['stamp'], sz) + 60
+        cx, cy = x1 - w / 2 + 20, y1 - 5
+        card(d, [cx - w / 2 * s2, cy - 50 * s2, cx + w / 2 * s2, cy + 50 * s2], fill=col(p.get('stamp_color'), DN), r=30, off=8)
+        if s2 > .2: text(d, (cx, cy), p['stamp'], sz * s2, WHITE)
+
+def _gift(d, x, y, s, fill):
+    d.rectangle([x, y, x + s, y + s], fill=fill, outline=INK, width=2)
+    m = s / 2; r = max(2, s * .14)
+    d.rectangle([x + m - r, y, x + m + r, y + s], fill=YEL); d.rectangle([x, y + m - r, x + s, y + m + r], fill=YEL)
+
+def sc_giftgrid(L, d, t, dur, p):
+    """Grid of small gift boxes filling up with a running count, then a big total.
+    params: title/kicker, subtitle, count (<=400), cols, count_label, value, from, prefix, suffix,
+    decimals, display, unit, note, note_at, color, fill_dur"""
+    kicker(d, p, 320); first = p.get('_first')
+    n = int(min(400, p['count'])); cols = p.get('cols', 28); rows = math.ceil(n / cols)
+    cell = min(32, 920 / cols); s = cell - 8; gx0 = 540 - cols * cell / 2 + 3; gy0 = 455
+    fd = p.get('fill_dur', 2.4); k = 1 if first else eio((t - .15) / fd); m = int(round(n * k))
+    for i in range(m):
+        _gift(d, gx0 + (i % cols) * cell, gy0 + (i // cols) * cell, s, (UP, DN)[(i // cols + i) % 2])
+    gy1 = gy0 + rows * cell
+    text(d, (540, gy1 + 50), f"{m} {p.get('count_label', 'GIFTS')}", 46, INK, maxw=900)
+    vk = 1 if first else eo((t - .15 - fd * .3) / (fd * .9))
+    v = lerp(float(p.get('from', 0)), float(p['value']), vk)
+    sv = p['display'] if (vk >= 1 and p.get('display')) else numstr(p, v)
+    heronum(d, 540, gy1 + 190, sv, 180, col(p.get('color')), maxw=900)
+    if p.get('unit'): text(d, (540, gy1 + 305), p["unit"], 44, MUT, maxw=900)
+    na = p.get('note_at', fd + .8)
+    if p.get('note') and (first or t > na):
+        a = 1 if first else eb((t - na) / .4); text(d, (540, gy1 + 385), p["note"], 40 * a + 1, INK, maxw=900)
+
 SCENES = dict(hero=sc_hero, tiles=sc_tiles, bars=sc_bars, line=sc_line, split=sc_split,
               stack=sc_stack, timeline=sc_timeline, reasons=sc_reasons, outro=sc_outro,
               drop=sc_drop, board=sc_board, bullion=sc_bullion,
-              pricetag=sc_pricetag, calendar=sc_calendar, underwater=sc_underwater)
+              pricetag=sc_pricetag, calendar=sc_calendar, underwater=sc_underwater,
+              receipt=sc_receipt, giftgrid=sc_giftgrid)
 
 # ---------------- chrome ----------------
 class Chrome:
