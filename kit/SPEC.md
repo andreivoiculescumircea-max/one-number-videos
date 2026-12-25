@@ -45,7 +45,7 @@ python3 kit/build.py work/spec.json           # work/out/<slug>.mp4  (~30 s to r
 | drop | market quote card: big number counts (up or down), red ▼ badge, sparkline falling off a cliff | kicker, subtitle, label, value, from, prefix, suffix, decimals, display, badge, unit, note, note_at, color, seed |
 | board | quote-terminal rows, label left / value flips in right (max 4) | title, subtitle, rows [{label, value, color, sub}], row_h, top, stamp, stamp_color, stamp_at |
 | bullion | grid of gold bars (then) vs one partly filled bar (now) | kicker, subtitle, then {label, value_label, count <=100}, now {label, value_label, part 0-1} |
-| pricetag | old price tag struck out, new price slams in | title, subtitle, old {label, value, sub}, new {label, value}, swap_at, stamp, stamp_color, stamp_at |
+| pricetag | old price tag struck out, new price slams in (works as cover) | title, subtitle, old {label, value, sub}, new {label, value}, swap_at, stamp, stamp_color, stamp_at |
 | calendar | tear-off calendar page for one key date | title, subtitle, month, day, year, weekday, stamp, stamp_color, stamp_at, note, note_at |
 | underwater | dashed record line, path through a few verified key points with red fill while below it, years-below-record counter, stamp when it climbs back (works as cover) | title, subtitle, record {value, label}, points [{x (year, e.g. 2009.19), value, label, tag}], at [scene-seconds per point, to sync with narration], years, counter_label, stamp, stamp_color, stamp_x, stamp_y, note |
 | receipt | shop receipt: up to 12 line items print, dashed rule, big highlighted TOTAL, stamp on the torn edge (works as cover) | title, subtitle, items [[label, value], ...], total_label, total, total_color, stamp, stamp_color, stamp_at, row_h |

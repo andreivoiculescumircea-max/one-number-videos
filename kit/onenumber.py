@@ -393,7 +393,8 @@ def sc_bullion(L, d, t, dur, p):
 
 def sc_pricetag(L, d, t, dur, p):
     """Old price gets struck out, new price slams in below. params: title, subtitle, old/new
-    {label, value, sub}, swap_at, stamp, stamp_color, stamp_at"""
+    {label, value, sub}, swap_at, stamp, stamp_color, stamp_at. As scene 0 it is drawn final."""
+    if p.get('_first'): t = max(t, 99.0)
     kicker(d, p, 320); sw = p.get('swap_at', 2.0); o, n = p['old'], p['new']
     k = eb((t - .15) / .45)
     if k > 0:

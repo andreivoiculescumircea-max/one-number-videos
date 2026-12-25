@@ -1,0 +1,106 @@
+{
+ "slug": "2026-12-25-turkish-lira",
+ "source": "Sources: Reuters, Trading Economics (Dec 2026); Bloomberg, Proto Thema (Jan 2017)",
+ "ticker": [
+  [
+   "USD/TRY DEC 25 2026",
+   "51.5"
+  ],
+  [
+   "USD/TRY JAN 2017",
+   "3.60"
+  ],
+  [
+   "LIRA IN $ SINCE 2017",
+   "-93%"
+  ],
+  [
+   "LIRA PER $",
+   "14x"
+  ]
+ ],
+ "lines": [
+  {
+   "scene": 0,
+   "text": "In January twenty seventeen, one dollar cost three point six Turkish lira. This Christmas? Over fifty-one and a half."
+  },
+  {
+   "scene": 1,
+   "text": "Flip it around. One lira was worth almost twenty-eight US cents. Today, less than two. A ninety-three percent fall in under ten years."
+  },
+  {
+   "scene": 2,
+   "text": "Why? Year after year, prices in Turkey rose far faster than in America. Each lira bought less, and savings kept in lira quietly shrank."
+  },
+  {
+   "scene": 3,
+   "text": "A currency can lose almost everything in under a decade. Would your savings survive that? Follow for more money facts."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "pricetag",
+   "params": {
+    "title": "ONE US DOLLAR",
+    "subtitle": "price in Turkish lira",
+    "old": {
+     "label": "JAN 2017",
+     "value": "3.60",
+     "sub": "lira per dollar"
+    },
+    "new": {
+     "label": "DEC 25, 2026",
+     "value": "51.5"
+    },
+    "swap_at": 2.0,
+    "stamp": "14x MORE LIRA",
+    "stamp_color": "down",
+    "stamp_at": 4.2
+   },
+   "hits": [
+    4.2
+   ]
+  },
+  {
+   "type": "drop",
+   "params": {
+    "kicker": "ONE LIRA IN US CENTS",
+    "subtitle": "Jan 2017 vs Dec 25, 2026",
+    "label": "1 TURKISH LIRA",
+    "badge": "-93%",
+    "value": 1.9,
+    "from": 27.8,
+    "decimals": 1,
+    "suffix": "¢",
+    "display": "1.9¢",
+    "unit": "US cents (was 27.8 in Jan 2017)",
+    "note": "Worth less than two cents today",
+    "note_at": 3.6,
+    "color": "down",
+    "seed": 7
+   },
+   "hits": [
+    4.6
+   ]
+  },
+  {
+   "type": "reasons",
+   "params": {
+    "title": "WHY?",
+    "items": [
+     "Faster inflation than US",
+     "Each lira buys less",
+     "Lira savings shrink"
+    ]
+   }
+  },
+  {
+   "type": "outro",
+   "params": {
+    "word": "-93%",
+    "line": "The lira vs the dollar since 2017",
+    "color": "down"
+   }
+  }
+ ]
+}
