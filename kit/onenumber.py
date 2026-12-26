@@ -178,8 +178,17 @@ def sc_line(L, d, t, dur, p):
     d.line(seg, fill=INK, width=22, joint='curve'); d.line(seg, fill=c, width=11, joint='curve')
     hx, hy = seg[-1]; d.ellipse([hx - 20, hy - 20, hx + 20, hy + 20], fill=YEL, outline=INK, width=6)
     vi = min(n - 1, int(round(k * (n - 1))))
-    lab = p.get('value_prefix', '') + fmt(lerp(vals[0], vals[-1], k) if p.get('interp') else vals[vi], p.get('decimals', 0)) + p.get('value_suffix', '')
-    d.text((cl(hx, 220, 860), hy + 80 if (p.get('label_below') and k > .5) else max(hy - 70, 450)), lab, font=F(70), fill=INK, anchor='mm', stroke_width=6, stroke_fill=WHITE)
+    if p.get('label_idx') is not None:
+        # only label the listed (verified) points, pinned where they sit; [idx, "above"|"below"] or idx
+        for li in p['label_idx']:
+            j, pos = (li, 'above') if isinstance(li, int) else (li[0], li[1])
+            if (m - 1) / 12 < j - .01: continue
+            lab = p.get('value_prefix', '') + fmt(vals[j], p.get('decimals', 0)) + p.get('value_suffix', '')
+            lx, ly = cl(P[j][0], 220, 860), (P[j][1] + 80 if pos == 'below' else max(P[j][1] - 70, 450))
+            d.text((lx, ly), lab, font=F(70), fill=INK, anchor='mm', stroke_width=6, stroke_fill=WHITE)
+    else:
+        lab = p.get('value_prefix', '') + fmt(lerp(vals[0], vals[-1], k) if p.get('interp') else vals[vi], p.get('decimals', 0)) + p.get('value_suffix', '')
+        d.text((cl(hx, 220, 860), hy + 80 if (p.get('label_below') and k > .5) else max(hy - 70, 450)), lab, font=F(70), fill=INK, anchor='mm', stroke_width=6, stroke_fill=WHITE)
     every = p.get('label_every', n - 1) or 1
     for i in range(0, n, every):
         text(d, (P[i][0], 1220), str(pts[i][0]), 30, MUT)
