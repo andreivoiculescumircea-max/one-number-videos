@@ -1,0 +1,109 @@
+{
+ "slug": "2026-12-27-bitcoin-pizza",
+ "source": "Sources: Guinness World Records, Bitcoin Magazine via Nasdaq (2010 trade); crypto.news, Fortune (BTC price, Dec 2026)",
+ "ticker": [
+  [
+   "BTC DEC 27 2026",
+   "~$49,700"
+  ],
+  [
+   "10,000 BTC",
+   "~$497M"
+  ],
+  [
+   "MAY 22 2010",
+   "$41"
+  ],
+  [
+   "PIZZAS",
+   "2"
+  ],
+  [
+   "BTC DEC 24",
+   "$48,178"
+  ]
+ ],
+ "lines": [
+  {
+   "scene": 0,
+   "text": "Two pizzas, paid for with ten thousand bitcoin. Today, those coins are worth about half a billion dollars."
+  },
+  {
+   "scene": 1,
+   "text": "The deal happened on May twenty-second, twenty ten. Back then, the coins were worth about forty-one dollars."
+  },
+  {
+   "scene": 1,
+   "text": "Bitcoin was barely a year old, with almost no price."
+  },
+  {
+   "scene": 2,
+   "text": "At around forty-nine thousand seven hundred dollars per bitcoin today, they'd fetch roughly four hundred ninety-seven million."
+  },
+  {
+   "scene": 2,
+   "text": "Record books call it the first commercial bitcoin transaction."
+  },
+  {
+   "scene": 3,
+   "text": "Would you have kept the coins? Follow for more money facts."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "hero",
+   "params": {
+    "kicker": "2 PIZZAS = 10,000 BTC",
+    "subtitle": "What those coins are worth today",
+    "value": 497,
+    "display": "$497M",
+    "unit": "DECEMBER 27, 2026",
+    "note": "Paid in May 2010",
+    "stamp": "HALF A BILLION",
+    "stamp_color": "down"
+   },
+   "hits": [
+    2.0
+   ]
+  },
+  {
+   "type": "calendar",
+   "params": {
+    "title": "BITCOIN PIZZA DAY",
+    "subtitle": "10,000 BTC for two pizzas",
+    "month": "MAY",
+    "day": 22,
+    "year": 2010,
+    "weekday": "SATURDAY",
+    "stamp": "WORTH ~$41",
+    "stamp_color": "ink",
+    "stamp_at": 4.4,
+    "note": "About 0.4 cents per bitcoin",
+    "note_at": 5.8
+   }
+  },
+  {
+   "type": "tiles",
+   "params": {
+    "kicker": "1 BITCOIN TODAY",
+    "subtitle": "Approx. price, December 27, 2026",
+    "digits": "49,700",
+    "unit": "dollars per BTC",
+    "note": "x 10,000 BTC = ~$497 million",
+    "note_at": 4.0,
+    "color": "up"
+   },
+   "hits": [
+    1.0
+   ]
+  },
+  {
+   "type": "outro",
+   "params": {
+    "word": "$41",
+    "line": "Would you have kept the coins?",
+    "color": "up"
+   }
+  }
+ ]
+}
