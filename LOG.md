@@ -11,9 +11,18 @@
 | 2026-12-24 | PNC Christmas Price Index 2026: 12 Days of Christmas = $52,983.24 (+2.7%); lords $17,000 + swans $13,387.50 = 57%; all 364 gifts $223,602.76; drummers +8.4%, pipers +7.3%, gold rings 0% (PNC via PR Newswire, ConsumerAffairs, ABC6, Finviz) | receipt (cover, NEW), board, giftgrid (NEW), board, outro | 6jybY4dpEUI | The 12 Days of Christmas Now Cost $52,983 🎄 |
 | 2026-12-25 | Turkish lira: $1 = ~3.60 TRY Jan 2017 vs 51.5+ Dec 25 2026 (Reuters 51.62, Trading Economics 51.54); 1 lira 27.8¢ → 1.9¢, -93%, 14x (Reuters, Trading Economics, Bloomberg, Proto Thema) | pricetag (cover, now _first-ready), drop, reasons, outro | 8jiYT0CtrSs | $1 Was 3.6 Turkish Lira in 2017. Today? Over 51.5 📉 |
 | 2026-12-26 | US egg prices: record $6.23/dozen Mar 2025 vs $2.30 Nov 2026 (-63%, -56¢ YoY); $20 = 3 dozen then, 8 now (BLS via FRED, USDA ERS Dec 16 2026, AP, Axios) | split (cover), bars (2 chunky rows), line (NEW label_idx: pinned labels on verified points only), outro | J2v90iuaKTY | Eggs Hit a Record $6.23. Now They're $2.30 🥚 |
+| 2026-12-27 | Bitcoin Pizza Day: 10,000 BTC for 2 pizzas on May 22 2010 (~$41) vs ~$497M at ~$49,700/BTC Dec 27 2026 (Guinness, Bitcoin Magazine via Nasdaq, crypto.news $49,680, Fortune $48,178.59 Dec 24) | hero (cover), calendar, tiles, outro | OI2N3H_eR-s | 2 Pizzas for 10,000 Bitcoin. Today: About $497 Million 🍕 |
 
 ## Learnings
-_2026-12-20 (data: last 14 days via Windsor; only 029YZNd5Hqo has analytics yet: 7 views, 3 engaged, 76.8% avg viewed, 20 s avg duration, 0 likes/shares/subs). Sample far too small to be conclusive; treat as provisional and re-check next Sunday._
+_2026-12-27 (Windsor, last 14 days; rows for 7 videos, 12-24..12-26 not reported yet). Totals still small (58-512 views); provisional._
+- Reach: the currency-melt video (029YZNd5Hqo, "1 Dollar = 3,000,000 Rial?") has 512 views / 207 engaged, more than 2x any other, plus 4 of the channel's 5 likes. Currency-collapse and "what your money buys" stories travel best: schedule one roughly every 4-5 days (next ideas: yen, Argentine peso, Big Mac index).
+- Retention: best was China/US debt (78.8% avg viewed, 23 s) with a plain then-vs-now cover (stack). Worst were gold (34.1%, 11.5 s) and Nikkei (34.8%, 10 s), both investing-history topics with dates 35-55 years old. Prefer numbers that touch the viewer's own wallet or a country they know over market-history trivia.
+- Below ~45% viewed means most viewers leave in the first 10-12 s. Keep the first spoken line under ~4 s with the number in the first five words, and put the payoff number (not context) on the cover.
+- Engagement: 0 shares on every video, 1 sub total; the question-outros since 12-21 have not moved likes yet. Keep testing one concrete reaction question ("Would you have kept the coins?") and compare when 12-24+ data arrives.
+- Length: all videos ran 25-28 s; no evidence longer helps. Stay at 25-28 s.
+
+_2026-12-20 (earlier, superseded where it conflicts):_
+_Data then: only 029YZNd5Hqo had analytics (7 views, 3 engaged, 76.8% avg viewed, 20 s avg duration, 0 likes/shares/subs). Sample far too small to be conclusive; treat as provisional and re-check next Sunday._
 - Retention is not the problem yet; reach is. A 76.8% average view percentage on a ~26 s Short means people who see it mostly watch it. Keep videos at 25-28 s; don't pad toward 32.
 - Question-style hook with a shocking currency number ("1 Dollar = 3,000,000 Rial?") held viewers to 20 s on average. Keep putting the number in the first spoken line and on the cover.
 - 0 likes, 0 shares, 0 subs: the outro only asks to follow. Try ending on a sharper takeaway line that invites a reaction, without baiting.
