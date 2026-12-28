@@ -1,0 +1,146 @@
+{
+ "slug": "2026-12-28-yen-dollar",
+ "source": "Sources: CNN, AFP (Oct 2011), Trading Economics, FX Leaders (Dec 28 2026), Al Jazeera (Dec 2026), Nation Thailand (Aug 2026), Zawya (Dec 2026)",
+ "ticker": [
+  [
+   "USD/JPY DEC 28",
+   "¥162+"
+  ],
+  [
+   "RECORD STRONG YEN 2011",
+   "¥75.32"
+  ],
+  [
+   "BANK OF JAPAN RATE",
+   "1.5%"
+  ],
+  [
+   "US FED RATE",
+   "4.00–4.25%"
+  ],
+  [
+   "YEN VS $ SINCE 2011",
+   "-53%+"
+  ]
+ ],
+ "lines": [
+  {
+   "scene": 0,
+   "text": "One dollar now buys over one hundred sixty-two Japanese yen."
+  },
+  {
+   "scene": 1,
+   "text": "Back in October twenty eleven, it bought just seventy-five point three two."
+  },
+  {
+   "scene": 1,
+   "text": "So in dollars, the yen has lost more than half its value. This July, America and Japan even bought yen together to prop it up."
+  },
+  {
+   "scene": 2,
+   "text": "The main reason: in Japan, the interest rate is one point five percent. In the US, it's above four."
+  },
+  {
+   "scene": 3,
+   "text": "Cheap trips to Japan, but pricier imports for people who live there. Follow for more money facts."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "stack",
+   "params": {
+    "title": "WHAT $1 BUYS IN YEN",
+    "subtitle": "US dollar to Japanese yen",
+    "item": "coin",
+    "left": {
+     "label": "OCT 2011",
+     "count": 11,
+     "value_label": "¥75.32",
+     "color": "up"
+    },
+    "right": {
+     "label": "TODAY",
+     "count": 24,
+     "value_label": "¥162+",
+     "color": "down"
+    },
+    "note": "MORE THAN DOUBLE"
+   }
+  },
+  {
+   "type": "timeline",
+   "params": {
+    "title": "THE YEN'S SLIDE",
+    "subtitle": "Yen per US dollar",
+    "events": [
+     {
+      "when": "2011",
+      "text": "Record strong yen",
+      "value": "¥75.32 per $1 (Oct 31)",
+      "color": "up"
+     },
+     {
+      "when": "JUL 2026",
+      "text": "US + Japan buy yen",
+      "value": "first joint move since 2011",
+      "color": "orange"
+     },
+     {
+      "when": "DEC 2026",
+      "text": "Japan hikes to 1.5%",
+      "value": "a 31-year high",
+      "color": "ink"
+     },
+     {
+      "when": "TODAY",
+      "text": "Still over ¥162 per $1",
+      "value": "yen lost over half its $ value",
+      "color": "down"
+     }
+    ],
+    "top": 480,
+    "bot": 1160
+   },
+   "hits": [
+    3.2
+   ]
+  },
+  {
+   "type": "board",
+   "params": {
+    "title": "THE RATE GAP",
+    "subtitle": "Central bank policy rates, Dec 2026",
+    "rows": [
+     {
+      "label": "Bank of Japan",
+      "sub": "Japan",
+      "value": "1.5%",
+      "color": "down"
+     },
+     {
+      "label": "Federal Reserve",
+      "sub": "United States",
+      "value": "4.00–4.25%",
+      "color": "up"
+     }
+    ],
+    "row_h": 200,
+    "top": 520,
+    "stamp": "GAP: 2.5–2.75 POINTS",
+    "stamp_color": "ink",
+    "stamp_at": 3.2
+   },
+   "hits": [
+    3.3
+   ]
+  },
+  {
+   "type": "outro",
+   "params": {
+    "word": "¥162",
+    "line": "Your dollar goes further in Tokyo",
+    "color": "down"
+   }
+  }
+ ]
+}
