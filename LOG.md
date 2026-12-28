@@ -12,6 +12,7 @@
 | 2026-12-25 | Turkish lira: $1 = ~3.60 TRY Jan 2017 vs 51.5+ Dec 25 2026 (Reuters 51.62, Trading Economics 51.54); 1 lira 27.8¢ → 1.9¢, -93%, 14x (Reuters, Trading Economics, Bloomberg, Proto Thema) | pricetag (cover, now _first-ready), drop, reasons, outro | 8jiYT0CtrSs | $1 Was 3.6 Turkish Lira in 2017. Today? Over 51.5 📉 |
 | 2026-12-26 | US egg prices: record $6.23/dozen Mar 2025 vs $2.30 Nov 2026 (-63%, -56¢ YoY); $20 = 3 dozen then, 8 now (BLS via FRED, USDA ERS Dec 16 2026, AP, Axios) | split (cover), bars (2 chunky rows), line (NEW label_idx: pinned labels on verified points only), outro | J2v90iuaKTY | Eggs Hit a Record $6.23. Now They're $2.30 🥚 |
 | 2026-12-27 | Bitcoin Pizza Day: 10,000 BTC for 2 pizzas on May 22 2010 (~$41) vs ~$497M at ~$49,700/BTC Dec 27 2026 (Guinness, Bitcoin Magazine via Nasdaq, crypto.news $49,680, Fortune $48,178.59 Dec 24) | hero (cover), calendar, tiles, outro | OI2N3H_eR-s | 2 Pizzas for 10,000 Bitcoin. Today: About $497 Million 🍕 |
+| 2026-12-28 | Japanese yen: $1 = ¥75.32 record-strong Oct 31 2011 vs over ¥162 Dec 28 2026 (TE 162.66, FX Leaders 162.47), yen lost >half vs $; joint US-Japan yen buying Jul 31 2026; BOJ 1.5% vs Fed 4.00-4.25% (CNN, AFP, Trading Economics, FX Leaders, Al Jazeera, Nation Thailand, Zawya) | stack (coins, cover), timeline, board (+stamp), outro | AzYZSZ7sFXE | $1 Bought ¥75 in 2011. Today? Over ¥162 💴 |
 
 ## Learnings
 _2026-12-27 (Windsor, last 14 days; rows for 7 videos, 12-24..12-26 not reported yet). Totals still small (58-512 views); provisional._
