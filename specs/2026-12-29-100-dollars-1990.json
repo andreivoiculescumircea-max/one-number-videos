@@ -1,0 +1,147 @@
+{
+ "slug": "2026-12-29-100-dollars-1990",
+ "source": "Sources: US BLS CPI-U (Nov 2026, released Dec 10 2026), Minneapolis Fed CPI table, BLS historical CPI-U (Dec 2026)",
+ "ticker": [
+  [
+   "US CPI-U NOV 2026",
+   "336.040"
+  ],
+  [
+   "US INFLATION NOV",
+   "3.7%"
+  ],
+  [
+   "CPI-U 1990 AVG",
+   "130.7"
+  ],
+  [
+   "$100 OF 1990 TODAY",
+   "$257"
+  ],
+  [
+   "NEXT CPI REPORT",
+   "JAN 13"
+  ]
+ ],
+ "lines": [
+  {
+   "scene": 0,
+   "text": "A hundred US dollars from nineteen ninety? Today you'd need two hundred fifty-seven."
+  },
+  {
+   "scene": 1,
+   "text": "Flip it around. A hundred-dollar bill today buys what about thirty-nine dollars bought back then."
+  },
+  {
+   "scene": 2,
+   "text": "The same cart of stuff: one hundred thirty-two dollars in two thousand. One sixty-seven in twenty ten. One ninety-eight in twenty twenty. And two fifty-seven this November."
+  },
+  {
+   "scene": 2,
+   "text": "Why? Prices rose about two point six percent a year, and it compounds."
+  },
+  {
+   "scene": 3,
+   "text": "Cash that sits still slowly shrinks. Follow for more money facts."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "pricetag",
+   "params": {
+    "title": "WHAT COST $100 IN 1990",
+    "subtitle": "same US shopping, official price index",
+    "old": {
+     "label": "1990",
+     "value": "$100",
+     "sub": "US prices"
+    },
+    "new": {
+     "label": "TODAY (NOV 2026)",
+     "value": "$257"
+    },
+    "swap_at": 1.6,
+    "stamp": "PRICES UP 157%",
+    "stamp_color": "down",
+    "stamp_at": 3.4
+   },
+   "hits": [
+    3.4
+   ]
+  },
+  {
+   "type": "shrink",
+   "params": {
+    "title": "TODAY'S $100 BILL",
+    "subtitle": "measured in 1990 buying power",
+    "bill": "$100",
+    "part": 0.389,
+    "value": 38.89,
+    "from": 100,
+    "prefix": "$",
+    "decimals": 2,
+    "display": "$38.89",
+    "lost_label": "LOST TO PRICES",
+    "unit": "what it buys, in 1990 dollars",
+    "note": "61% of its buying power gone",
+    "note_at": 2.6,
+    "color": "down"
+   },
+   "hits": [
+    2.2
+   ]
+  },
+  {
+   "type": "receipt",
+   "params": {
+    "title": "THE SAME $100 CART",
+    "subtitle": "cost in each year, US CPI-U",
+    "items": [
+     [
+      "1990",
+      "$100"
+     ],
+     [
+      "2000",
+      "$132"
+     ],
+     [
+      "2010",
+      "$167"
+     ],
+     [
+      "2020",
+      "$198"
+     ]
+    ],
+    "row_h": 100,
+    "total_label": "NOV 2026",
+    "total": "$257",
+    "total_color": "down",
+    "stamp": "~2.6% A YEAR",
+    "stamp_color": "ink",
+    "stamp_at": 9.5,
+    "font": 58,
+    "at": [
+     0.2,
+     1.8,
+     3.8,
+     5.6,
+     7.4
+    ],
+    "stamp_y": 1210
+   },
+   "hits": [
+    7.5
+   ]
+  },
+  {
+   "type": "outro",
+   "params": {
+    "word": "$257",
+    "line": "Cash that sits still shrinks",
+    "color": "down"
+   }
+  }
+ ]
+}

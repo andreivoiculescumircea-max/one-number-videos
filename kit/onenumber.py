@@ -529,7 +529,8 @@ def sc_underwater(L, d, t, dur, p):
 def sc_receipt(L, d, t, dur, p):
     """Shop receipt printing line items, then a big TOTAL and a stamp (works as cover).
     params: title/kicker, subtitle, items [[label, value], ...] (max 12), total_label, total,
-    total_color, stamp, stamp_color, stamp_at"""
+    total_color, stamp, stamp_color, stamp_at, row_h, font (row text size, default 34),
+    at [scene-seconds per item, then one more for the TOTAL] to sync with narration, stamp_y"""
     kicker(d, p, 320); first = p.get('_first')
     items = p['items'][:12]; n = len(items); rh = p.get('row_h', 47)
     x0, x1, y0 = 150, 930, 450
@@ -543,12 +544,14 @@ def sc_receipt(L, d, t, dur, p):
     d.polygon([(a + 12, b + 12) for a, b in P], fill=INK); d.polygon(P, fill=PAN); d.line(P, fill=INK, width=6)
     span = min(.12, max(.05, (dur * .45) / max(1, n)))
     for i, (a, b) in enumerate(items):
-        if not first and t < .2 + i * span: break
+        at = p.get('at')
+        if not first and t < (at[i] if at else .2 + i * span): break
         y = y0 + 40 + i * rh + rh / 2
         if y > ybot - 30: break
-        text(d, (x0 + 40, y), a, 34, INK, 'lm', maxw=470)
-        text(d, (x1 - 40, y), b, 34, INK, 'rm', maxw=240)
-    tk = 1 if first else eb((t - .3 - n * span) / .45)
+        fs = p.get('font', 34)
+        text(d, (x0 + 40, y), a, fs, INK, 'lm', maxw=470)
+        text(d, (x1 - 40, y), b, fs, INK, 'rm', maxw=300)
+    tk = 1 if first else eb((t - (p['at'][n] if p.get('at') and len(p['at']) > n else .3 + n * span)) / .45)
     if tk > 0 and ybot >= y1 - 1:
         for xx in range(x0 + 30, x1 - 30, 28): d.line([xx, yt - 4, xx + 14, yt - 4], fill=INK, width=4)
         text(d, (x0 + 40, yt + 62), p.get('total_label', 'TOTAL'), 52, INK, 'lm', maxw=260)
@@ -558,7 +561,7 @@ def sc_receipt(L, d, t, dur, p):
     sa = p.get('stamp_at', .5 + n * span + .6)
     if p.get('stamp') and (first or t > sa):
         s2 = 1 if first else eb((t - sa) / .45); sz = fit(p['stamp'], 56, 440); w = tw(p['stamp'], sz) + 60
-        cx, cy = x1 - w / 2 + 20, y1 - 5
+        cx, cy = x1 - w / 2 + 20, p.get('stamp_y', y1 - 5)
         card(d, [cx - w / 2 * s2, cy - 50 * s2, cx + w / 2 * s2, cy + 50 * s2], fill=col(p.get('stamp_color'), DN), r=30, off=8)
         if s2 > .2: text(d, (cx, cy), p['stamp'], sz * s2, WHITE)
 
@@ -588,11 +591,45 @@ def sc_giftgrid(L, d, t, dur, p):
     if p.get('note') and (first or t > na):
         a = 1 if first else eb((t - na) / .4); text(d, (540, gy1 + 385), p["note"], 40 * a + 1, INK, maxw=900)
 
+def sc_shrink(L, d, t, dur, p):
+    """A banknote whose buying power shrinks: the right part of the bill fades to a hatched ghost
+    while a counter falls from `from` to `value` (works as cover). params: kicker/title, subtitle,
+    bill (text on the note, e.g. "$100"), part (0-1 kept), value, from, prefix, suffix, decimals,
+    display, lost_label, unit, note, note_at, color"""
+    kicker(d, p, 320); first = p.get('_first'); c = col(p.get('color'), DN)
+    part = cl(float(p.get('part', .5)), .05, 1)
+    k = 1 if first else eio((t - .4) / 1.8); keep = lerp(1, part, k)
+    x0, x1, y0, y1 = 90, 990, 500, 900; xc = lerp(x0, x1, keep)
+    g = (46, 170, 110)
+    d.rounded_rectangle([x0 + 12, y0 + 12, xc + 12, y1 + 12], 30, fill=INK)
+    if xc < x1 - 4:
+        for xx in range(int(xc) + 10, x1, 26): d.line([xx, y0 + 10, xx - 60, y1 - 10], fill=LINE, width=5)
+        for xx in range(int(xc) + 6, x1 - 10, 34): d.line([xx, y0, xx + 16, y0], fill=MUT, width=5); d.line([xx, y1, xx + 16, y1], fill=MUT, width=5)
+        d.line([x1, y0 + 20, x1, y1 - 20], fill=MUT, width=5)
+    d.rounded_rectangle([x0, y0, xc, y1], 30, fill=g, outline=INK, width=7)
+    d.rounded_rectangle([x0 + 26, y0 + 26, max(x0 + 60, xc - 26), y1 - 26], 20, outline=(20, 110, 70), width=5)
+    mcx = (x0 + xc) / 2; r = min(150, (xc - x0) / 2 - 40)
+    if r > 30:
+        d.ellipse([mcx - r, 700 - r, mcx + r, 700 + r], fill=(120, 210, 160), outline=INK, width=6)
+        text(d, (mcx, 700), p.get('bill', '$100'), r * .78, INK, maxw=2 * r - 20)
+    if xc < x1 - 4:
+        d.line([xc, y0 - 30, xc, y1 + 30], fill=c, width=10)
+        if k > .6 and p.get('lost_label'):
+            text(d, ((xc + x1) / 2, 700), p['lost_label'], 40, c, maxw=max(60, x1 - xc - 40))
+    vk = 1 if first else eo((t - .4) / 1.8)
+    v = lerp(float(p.get('from', 0)), float(p['value']), vk)
+    sv = p['display'] if (vk >= 1 and p.get('display')) else numstr(p, v)
+    heronum(d, 540, 1050, sv, 190, c, maxw=900)
+    if p.get('unit'): text(d, (540, 1170), p['unit'], 44, MUT, maxw=920)
+    na = p.get('note_at', 2.4)
+    if p.get('note') and (first or t > na):
+        a = 1 if first else eb((t - na) / .4); text(d, (540, 1260), p['note'], 44 * a + 1, INK, maxw=920)
+
 SCENES = dict(hero=sc_hero, tiles=sc_tiles, bars=sc_bars, line=sc_line, split=sc_split,
               stack=sc_stack, timeline=sc_timeline, reasons=sc_reasons, outro=sc_outro,
               drop=sc_drop, board=sc_board, bullion=sc_bullion,
               pricetag=sc_pricetag, calendar=sc_calendar, underwater=sc_underwater,
-              receipt=sc_receipt, giftgrid=sc_giftgrid)
+              receipt=sc_receipt, giftgrid=sc_giftgrid, shrink=sc_shrink)
 
 # ---------------- chrome ----------------
 class Chrome:

@@ -50,6 +50,7 @@ python3 kit/build.py work/spec.json           # work/out/<slug>.mp4  (~30 s to r
 | underwater | dashed record line, path through a few verified key points with red fill while below it, years-below-record counter, stamp when it climbs back (works as cover) | title, subtitle, record {value, label}, points [{x (year, e.g. 2009.19), value, label, tag}], at [scene-seconds per point, to sync with narration], years, counter_label, stamp, stamp_color, stamp_x, stamp_y, note |
 | receipt | shop receipt: up to 12 line items print, dashed rule, big highlighted TOTAL, stamp on the torn edge (works as cover) | title, subtitle, items [[label, value], ...], total_label, total, total_color, stamp, stamp_color, stamp_at, row_h |
 | giftgrid | grid of small gift boxes (<=400) filling with a running count, then a big counted total | title, subtitle, count, cols, count_label, value, from, prefix, suffix, decimals, display, unit, note, note_at, color, fill_dur |
+| shrink | a banknote whose buying power shrinks: right part fades to a hatched ghost while a counter falls (works as cover) | kicker, subtitle, bill, part (0-1 kept), value, from, prefix, suffix, decimals, display, lost_label, unit, note, note_at, color |
 
 New scene types: add a `sc_<name>(L, d, t, dur, p)` function to onenumber.py and register it in SCENES. Keep content between y 280-1320 and x 60-1000 (captions, source line and YouTube buttons are below). Use F(), text(), card(), heronum(), fit() and the colour constants so the brand stays identical.
 
