@@ -133,7 +133,7 @@ def sc_bars(L, d, t, dur, p):
     n = len(items); top, bot = p.get('top', 440), 1290; rh = min(p.get('row_h', 120), (bot - top) / max(1, n)); bh = rh * .62
     fs = p.get('font', 40)
     mx = float(p.get('max_value') or max(float(r['value']) for r in items) or 1)
-    lw = 250; x0 = 60 + lw + 20; full = 1000 - x0 - 170
+    lw = p.get('label_w', 250); x0 = 60 + lw + 20; full = 1000 - x0 - 170
     for i, r in enumerate(items):
         y = top + i * rh + rh / 2; k = eo((t - .3 - i * .18) / .9)
         if k <= 0: continue
@@ -625,11 +625,61 @@ def sc_shrink(L, d, t, dur, p):
     if p.get('note') and (first or t > na):
         a = 1 if first else eb((t - na) / .4); text(d, (540, 1260), p['note'], 44 * a + 1, INK, maxw=920)
 
+def _burger(d, cx, cy, s, k=1.0):
+    """Flat burger icon centred at cx,cy, width s, scaled by pop k (0-1)."""
+    s = s * k
+    if s < 6: return
+    w, h = s, s * .82; x0, y0 = cx - w / 2, cy - h / 2; o = max(3, s * .06)
+    bun = (232, 160, 60); lw = max(2, int(s * .045))
+    # shadow
+    d.rounded_rectangle([x0 + o, y0 + h * .05 + o, x0 + w + o, y0 + h + o], int(s * .2), fill=INK)
+    # top bun
+    d.pieslice([x0, y0, x0 + w, y0 + h * .9], 180, 360, fill=bun, outline=INK, width=lw)
+    d.line([x0, y0 + h * .45, x0 + w, y0 + h * .45], fill=INK, width=lw)
+    for sx, sy in ((.3, .2), (.5, .13), (.7, .2), (.4, .32), (.6, .32)):
+        r = max(1.5, s * .025); d.ellipse([x0 + w * sx - r, y0 + h * sy - r, x0 + w * sx + r, y0 + h * sy + r], fill=CREAM)
+    # lettuce, cheese, patty, bottom bun
+    d.rounded_rectangle([x0 - s * .03, y0 + h * .47, x0 + w + s * .03, y0 + h * .58], int(s * .05), fill=UP, outline=INK, width=lw)
+    d.polygon([(x0 + w * .08, y0 + h * .57), (x0 + w * .92, y0 + h * .57), (x0 + w * .75, y0 + h * .7)], fill=YEL, outline=INK)
+    d.rounded_rectangle([x0, y0 + h * .6, x0 + w, y0 + h * .78], int(s * .08), fill=(92, 52, 30), outline=INK, width=lw)
+    d.rounded_rectangle([x0 + w * .02, y0 + h * .8, x0 + w * .98, y0 + h], int(s * .1), fill=bun, outline=INK, width=lw)
+
+def sc_burgers(L, d, t, dur, p):
+    """What a fixed sum buys: one row per place. Label (+ price sub) left, count tag right, then a row
+    of burger icons popping in one by one (works as cover). params: title/kicker, subtitle,
+    rows [{label, sub, count (<=8), value_label, color}] (max 4), top, row_h, icon, row_gap,
+    tag_font, note, note_at"""
+    kicker(d, p, 320); first = p.get('_first')
+    rows = p['rows'][:4]; top = p.get('top', 500); rh = p.get('row_h', 240); ic = p.get('icon', 104)
+    fs = p.get('tag_font', 52)
+    for i, r in enumerate(rows):
+        st = .2 + i * p.get('row_gap', .9)
+        ka = 1 if first else eo((t - st) / .4)
+        if ka <= 0: continue
+        y = top + i * rh; x = 60 - (1 - ka) * 400; c = col(r.get('color'), INK)
+        sz = text(d, (x, y), r['label'], 50, INK, 'lm', maxw=420)
+        if r.get('sub'): text(d, (x + tw(r['label'], sz) + 24, y + 2), r['sub'], 44, c if c != INK else MUT, 'lm', maxw=200)
+        n = int(min(8, r['count'])); gap = min(ic + 14, (940 - ic) / max(n - 1, 1)) if n > 1 else 0
+        by = y + rh * .45
+        for j in range(n):
+            kk = 1 if first else eb((t - st - .3 - j * .12) / .3)
+            if kk <= 0: break
+            _burger(d, 60 + ic / 2 + j * gap, by, ic, cl(kk, 0, 1.15))
+        ta = st + .4 + n * .12
+        if r.get('value_label') and (first or t > ta):
+            vk = 1 if first else eb((t - ta) / .35)
+            s = r['value_label']; w = tw(s, fs) + 44; h = fs * .7 * vk
+            card(d, [1000 - w, y - h, 1000, y + h], fill=c, sh=YEL, off=7, r=20)
+            if vk > .3: text(d, (1000 - w / 2, y + 2), s, fs * min(1, vk), WHITE)
+    na = p.get('note_at', 3.5)
+    if p.get('note') and (first or t > na):
+        a = 1 if first else eb((t - na) / .4); text(d, (540, p.get('note_y', 1240)), p['note'], 50 * a + 1, INK, maxw=920)
+
 SCENES = dict(hero=sc_hero, tiles=sc_tiles, bars=sc_bars, line=sc_line, split=sc_split,
               stack=sc_stack, timeline=sc_timeline, reasons=sc_reasons, outro=sc_outro,
               drop=sc_drop, board=sc_board, bullion=sc_bullion,
               pricetag=sc_pricetag, calendar=sc_calendar, underwater=sc_underwater,
-              receipt=sc_receipt, giftgrid=sc_giftgrid, shrink=sc_shrink)
+              receipt=sc_receipt, giftgrid=sc_giftgrid, shrink=sc_shrink, burgers=sc_burgers)
 
 # ---------------- chrome ----------------
 class Chrome:

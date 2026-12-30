@@ -1,0 +1,181 @@
+{
+ "slug": "2026-12-30-big-mac-index",
+ "source": "Sources: The Economist Big Mac index (Jul 2026) via Le News (Jul 2026), Calcalist/CTech (Aug 2026), Borskollen (Nov 2026)",
+ "ticker": [
+  [
+   "BIG MAC SWITZERLAND",
+   "$9.04"
+  ],
+  [
+   "BIG MAC USA",
+   "$6.22"
+  ],
+  [
+   "BIG MAC INDONESIA",
+   "$2.38"
+  ],
+  [
+   "EURO AREA",
+   "$7.08"
+  ],
+  [
+   "INDIA",
+   "$2.45"
+  ],
+  [
+   "TAIWAN",
+   "$2.42"
+  ]
+ ],
+ "lines": [
+  {
+   "scene": 0,
+   "text": "Nine dollars and four cents: a Big Mac in Switzerland. In Indonesia? Two dollars thirty-eight."
+  },
+  {
+   "scene": 1,
+   "text": "Same burger. Twenty dollars buys you two in Switzerland, three in America, and eight in Indonesia."
+  },
+  {
+   "scene": 2,
+   "text": "From The Economist Big Mac index, July twenty twenty-six: the Swiss price is forty-five percent above the US, at six dollars twenty-two."
+  },
+  {
+   "scene": 2,
+   "text": "Why? Burgers use local labor and rent, and those costs differ hugely."
+  },
+  {
+   "scene": 3,
+   "text": "Same burger, nearly four times the price. What does it cost where you live? Follow for more money facts."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "split",
+   "params": {
+    "title": "PRICE OF ONE BIG MAC",
+    "subtitle": "In US dollars, The Economist, July 2026",
+    "left": {
+     "label": "SWITZERLAND",
+     "value": 9.04,
+     "decimals": 2,
+     "prefix": "$",
+     "display": "$9.04",
+     "color": "down",
+     "sub": "most expensive"
+    },
+    "right": {
+     "label": "INDONESIA",
+     "value": 2.38,
+     "decimals": 2,
+     "prefix": "$",
+     "display": "$2.38",
+     "color": "up",
+     "sub": "cheapest"
+    },
+    "verdict": "SAME BURGER, 3.8x THE PRICE",
+    "verdict_at": 2.0
+   }
+  },
+  {
+   "type": "burgers",
+   "params": {
+    "title": "WHAT $20 BUYS",
+    "subtitle": "Whole Big Macs, July 2026 prices",
+    "top": 520,
+    "row_h": 245,
+    "icon": 104,
+    "row_gap": 1.3,
+    "rows": [
+     {
+      "label": "SWITZERLAND",
+      "sub": "$9.04",
+      "count": 2,
+      "value_label": "x2",
+      "color": "down"
+     },
+     {
+      "label": "USA",
+      "sub": "$6.22",
+      "count": 3,
+      "value_label": "x3",
+      "color": "ink"
+     },
+     {
+      "label": "INDONESIA",
+      "sub": "$2.38",
+      "count": 8,
+      "value_label": "x8",
+      "color": "up"
+     }
+    ],
+    "note": "Same $20: 4x the burgers",
+    "note_at": 4.3,
+    "tag_font": 60,
+    "note_y": 1250
+   },
+   "hits": [
+    3.9
+   ]
+  },
+  {
+   "type": "bars",
+   "params": {
+    "title": "BIG MAC INDEX",
+    "subtitle": "Price in US dollars, July 2026",
+    "items": [
+     {
+      "label": "SWITZERLAND",
+      "value": 9.04,
+      "display": "$9.04",
+      "highlight": true
+     },
+     {
+      "label": "EURO AREA",
+      "value": 7.08,
+      "display": "$7.08"
+     },
+     {
+      "label": "USA",
+      "value": 6.22,
+      "display": "$6.22",
+      "color": "yellow"
+     },
+     {
+      "label": "INDIA",
+      "value": 2.45,
+      "display": "$2.45"
+     },
+     {
+      "label": "TAIWAN",
+      "value": 2.42,
+      "display": "$2.42"
+     },
+     {
+      "label": "INDONESIA",
+      "value": 2.38,
+      "display": "$2.38",
+      "color": "up"
+     }
+    ],
+    "prefix": "$",
+    "decimals": 2,
+    "top": 470,
+    "row_h": 140,
+    "font": 46,
+    "label_w": 330
+   },
+   "hits": [
+    5.0
+   ]
+  },
+  {
+   "type": "outro",
+   "params": {
+    "word": "3.8x",
+    "line": "Same burger, nearly 4x the price",
+    "color": "down"
+   }
+  }
+ ]
+}

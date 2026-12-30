@@ -35,7 +35,7 @@ python3 kit/build.py work/spec.json           # work/out/<slug>.mp4  (~30 s to r
 |---|---|---|
 | hero | one big number counting up | kicker, subtitle, flag, value, from, prefix, suffix, decimals, display, unit, color, note, note_at, stamp, stamp_color, stamp_at |
 | tiles | digits dropping into black tiles | kicker, flag, subtitle, digits (string, e.g. "3,000,000"), unit, note, color |
-| bars | ranking bars (max 8 rows) | title, subtitle, items [{label, value, display, highlight, color}], prefix, suffix, decimals, unit, sort, max_value, good_is_up, top, row_h, font (for few, chunky rows) |
+| bars | ranking bars (max 8 rows) | title, subtitle, items [{label, value, display, highlight, color}], prefix, suffix, decimals, unit, sort, max_value, good_is_up, top, row_h, font, label_w (label column px, default 250) (for few, chunky rows) |
 | line | line chart drawing itself | title, subtitle, points [[label, value], ...], value_prefix, value_suffix, decimals, unit, stamp, stamp_color, stamp_x, stamp_at, color, ymin, label_every, label_below (value label under the dot in the 2nd half, for falling lines), label_idx (pin value labels only on these point indices, e.g. [50, [69, "below"]]: use when only some points are verified-quotable) |
 | split | two cards, A vs B | title, subtitle, left/right {label, value, prefix, suffix, decimals, display, sub, color, flag}, verdict, verdict_at |
 | stack | two piles of coins or bills (works as cover) | title, subtitle, item ("coin"/"bill"), left/right {label, count (<=40 coins, <=21 bills fit), value_label, color}, note |
@@ -51,6 +51,7 @@ python3 kit/build.py work/spec.json           # work/out/<slug>.mp4  (~30 s to r
 | receipt | shop receipt: up to 12 line items print, dashed rule, big highlighted TOTAL, stamp on the torn edge (works as cover) | title, subtitle, items [[label, value], ...], total_label, total, total_color, stamp, stamp_color, stamp_at, row_h |
 | giftgrid | grid of small gift boxes (<=400) filling with a running count, then a big counted total | title, subtitle, count, cols, count_label, value, from, prefix, suffix, decimals, display, unit, note, note_at, color, fill_dur |
 | shrink | a banknote whose buying power shrinks: right part fades to a hatched ghost while a counter falls (works as cover) | kicker, subtitle, bill, part (0-1 kept), value, from, prefix, suffix, decimals, display, lost_label, unit, note, note_at, color |
+| burgers | what a fixed sum buys: one row per place, label + price left, count tag right, burger icons pop in (works as cover) | title, subtitle, rows [{label, sub, count <=8, value_label, color}] (max 4), top, row_h, icon, row_gap, tag_font, note, note_at, note_y |
 
 New scene types: add a `sc_<name>(L, d, t, dur, p)` function to onenumber.py and register it in SCENES. Keep content between y 280-1320 and x 60-1000 (captions, source line and YouTube buttons are below). Use F(), text(), card(), heronum(), fit() and the colour constants so the brand stays identical.
 
