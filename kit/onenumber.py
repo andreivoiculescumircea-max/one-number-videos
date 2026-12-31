@@ -179,12 +179,13 @@ def sc_line(L, d, t, dur, p):
     hx, hy = seg[-1]; d.ellipse([hx - 20, hy - 20, hx + 20, hy + 20], fill=YEL, outline=INK, width=6)
     vi = min(n - 1, int(round(k * (n - 1))))
     if p.get('label_idx') is not None:
-        # only label the listed (verified) points, pinned where they sit; [idx, "above"|"below"] or idx
+        # only label the listed (verified) points, pinned where they sit; [idx, "above"|"below", dx (optional px shift)] or idx
         for li in p['label_idx']:
             j, pos = (li, 'above') if isinstance(li, int) else (li[0], li[1])
+            dx = 0 if isinstance(li, int) or len(li) < 3 else li[2]
             if (m - 1) / 12 < j - .01: continue
             lab = p.get('value_prefix', '') + fmt(vals[j], p.get('decimals', 0)) + p.get('value_suffix', '')
-            lx, ly = cl(P[j][0], 220, 860), (P[j][1] + 80 if pos == 'below' else max(P[j][1] - 70, 450))
+            lx, ly = cl(P[j][0] + dx, 220, 860), (P[j][1] + 80 if pos == 'below' else max(P[j][1] - 70, 450))
             d.text((lx, ly), lab, font=F(70), fill=INK, anchor='mm', stroke_width=6, stroke_fill=WHITE)
     else:
         lab = p.get('value_prefix', '') + fmt(lerp(vals[0], vals[-1], k) if p.get('interp') else vals[vi], p.get('decimals', 0)) + p.get('value_suffix', '')

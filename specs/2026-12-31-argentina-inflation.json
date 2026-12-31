@@ -1,0 +1,156 @@
+{
+ "slug": "2026-12-31-argentina-inflation",
+ "source": "Sources: INDEC via Buenos Aires Times, Buenos Aires Herald, Bloomberg Línea (Dec 2026); Bloomberg, MercoPress (Jan 2024); AFP/Hürriyet (Jan 2026)",
+ "ticker": [
+  [
+   "ARGENTINA CPI NOV 2026",
+   "+1.5%"
+  ],
+  [
+   "12 MONTHS TO NOV",
+   "31.9%"
+  ],
+  [
+   "JAN-NOV 2026",
+   "28.3%"
+  ],
+  [
+   "CORE CPI NOV",
+   "1.4%"
+  ],
+  [
+   "DEC 2023",
+   "25.5%"
+  ]
+ ],
+ "lines": [
+  {
+   "scene": 0,
+   "text": "Prices in Argentina once jumped twenty-five point five percent in one month."
+  },
+  {
+   "scene": 0,
+   "text": "That was December twenty twenty-three."
+  },
+  {
+   "scene": 1,
+   "text": "This November? Just one point five percent, the lowest of the year."
+  },
+  {
+   "scene": 2,
+   "text": "Yearly inflation: two hundred eleven point four percent in twenty twenty-three, one hundred seventeen point eight, then thirty-one point five."
+  },
+  {
+   "scene": 2,
+   "text": "The main reason: deep spending cuts and a budget surplus."
+  },
+  {
+   "scene": 3,
+   "text": "Still, prices are up thirty-one point nine percent in a year. Follow for more money facts."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "hero",
+   "params": {
+    "kicker": "ARGENTINA",
+    "subtitle": "Consumer prices, December 2023",
+    "flag": [
+     [
+      116,
+      172,
+      223
+     ],
+     [
+      255,
+      255,
+      255
+     ],
+     [
+      116,
+      172,
+      223
+     ]
+    ],
+    "value": 25.5,
+    "from": 0,
+    "prefix": "+",
+    "suffix": "%",
+    "decimals": 1,
+    "unit": "IN ONE MONTH",
+    "color": "down",
+    "note": "INDEC monthly inflation",
+    "stamp": "DEC 2023",
+    "stamp_color": "down"
+   }
+  },
+  {
+   "type": "drop",
+   "params": {
+    "kicker": "NOVEMBER 2026",
+    "subtitle": "Argentina, monthly inflation",
+    "label": "MONTHLY CPI",
+    "value": 1.5,
+    "from": 25.5,
+    "prefix": "+",
+    "suffix": "%",
+    "decimals": 1,
+    "badge": "2026 LOW",
+    "unit": "prices rose in one month",
+    "note": "Down from 25.5% in Dec 2023",
+    "note_at": 2.6,
+    "color": "up",
+    "seed": 5
+   },
+   "hits": [
+    2.0
+   ]
+  },
+  {
+   "type": "line",
+   "params": {
+    "title": "YEARLY INFLATION",
+    "subtitle": "Argentina, December to December",
+    "points": [
+     [
+      "2023",
+      211.4
+     ],
+     [
+      "2024",
+      117.8
+     ],
+     [
+      "2025",
+      31.5
+     ]
+    ],
+    "value_suffix": "%",
+    "decimals": 1,
+    "color": "down",
+    "ymin": 0,
+    "label_idx": [
+     0,
+     [
+      1,
+      "above",
+      160
+     ],
+     [
+      2,
+      "below"
+     ]
+    ],
+    "label_every": 1
+   }
+  },
+  {
+   "type": "outro",
+   "params": {
+    "word": "31.9%",
+    "line": "Prices still up over 12 months",
+    "color": "down"
+   }
+  }
+ ]
+}
